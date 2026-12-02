@@ -1,6 +1,7 @@
 import {
   SiReact,
   SiJavascript,
+  SiTypescript,
   SiExpress,
   SiCss3,
   SiTailwindcss,
@@ -8,7 +9,10 @@ import {
   SiNodedotjs,
   SiMongodb,
   SiMysql,
+  SiNginx,
 } from "react-icons/si";
+import { FaServer } from "react-icons/fa";
+import { VscAzure } from "react-icons/vsc";
 
 export const skills = {
   frontend: [
@@ -16,6 +20,7 @@ export const skills = {
     { icon: SiCss3, name: "CSS", color: "text-blue-600" },
     { icon: SiTailwindcss, name: "Tailwind", color: "text-cyan-400" },
     { icon: SiJavascript, name: "JavaScript", color: "text-yellow-400" },
+    { icon: SiTypescript, name: "TypeScript", color: "text-blue-500" },
   ],
   backend: [
     { icon: SiExpress, name: "Express.js", color: "text-gray-300" },
@@ -27,5 +32,10 @@ export const skills = {
   database: [
     { icon: SiMongodb, name: "MongoDB", color: "text-green-400" },
     { icon: SiMysql, name: "MySQL", color: "text-blue-500" },
+  ],
+  infrastructure: [
+    { icon: VscAzure, name: "Azure", color: "text-blue-500" },
+    { icon: FaServer, name: "VPS", color: "text-sky-400" },
+    { icon: SiNginx, name: "Nginx", color: "text-green-500" },
   ],
 };

@@ -24,10 +24,11 @@ export function SkillSummary() {
         Skill Summary
       </motion.h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 text-lg md:text-xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-lg md:text-xl">
         <SkillCategory title="Frontend" skillList={skills.frontend} />
         <SkillCategory title="Backend" skillList={skills.backend} />
         <SkillCategory title="Database" skillList={skills.database} />
+        <SkillCategory title="Cloud & Infrastructure" skillList={skills.infrastructure} />
       </div>
     </motion.section>
   );
