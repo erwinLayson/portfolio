@@ -66,7 +66,7 @@ export function Home() {
   return (
     <>
       {/* Hero Section */}
-      <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center gap-2 md:gap-0 pt-12 pb-12 overflow-hidden">
+      <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center gap-2 md:gap-2 pt-12 pb-12 overflow-hidden">
         {/* Particles Background */}
         {!prefersReducedMotion && (
           <Particles
