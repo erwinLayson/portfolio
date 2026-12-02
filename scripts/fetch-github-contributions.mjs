@@ -5,6 +5,14 @@ const GITHUB_USERNAME = process.env.GITHUB_USERNAME || "erwinLayson";
 const TOKEN = process.env.GH_CONTRIBUTIONS_TOKEN || process.env.GITHUB_TOKEN;
 const OUTPUT_PATH = path.resolve(process.cwd(), "public/data/github-contributions.json");
 
+const LEVEL_MAP = [
+  "NONE",
+  "FIRST_QUARTILE",
+  "SECOND_QUARTILE",
+  "THIRD_QUARTILE",
+  "FOURTH_QUARTILE",
+];
+
 const QUERY = `
   query ($username: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $username) {
@@ -24,13 +32,7 @@ const QUERY = `
   }
 `;
 
-async function fetchContributions() {
-  if (!TOKEN) {
-    throw new Error(
-      "Missing GitHub token. Set GH_CONTRIBUTIONS_TOKEN or GITHUB_TOKEN in the environment."
-    );
-  }
-
+async function fetchViaGraphQL() {
   const toDate = new Date();
   const fromDate = new Date(toDate);
   fromDate.setUTCFullYear(fromDate.getUTCFullYear() - 1);
@@ -69,7 +71,7 @@ async function fetchContributions() {
     throw new Error(`No contribution calendar returned for user "${GITHUB_USERNAME}".`);
   }
 
-  const output = {
+  return {
     username: GITHUB_USERNAME,
     lastUpdated: toDate.toISOString(),
     range: {
@@ -85,6 +87,98 @@ async function fetchContributions() {
       })),
     })),
   };
+}
+
+async function fetchViaPublicCalendar() {
+  const response = await fetch(
+    `https://github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/contributions`,
+    {
+      headers: {
+        "User-Agent": "portfolio-github-activity-sync",
+      },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(`GitHub public contributions HTTP ${response.status}`);
+  }
+
+  const html = await response.text();
+
+  const totalMatch = /<h2[^>]*id="js-contribution-activity-description"[^>]*>\s*([\d,]+)\s+contributions?/i.exec(
+    html
+  );
+
+  const tooltipCounts = new Map();
+  const tooltipRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
+  let tooltipMatch;
+  while ((tooltipMatch = tooltipRegex.exec(html)) !== null) {
+    const [, forId, text] = tooltipMatch;
+    const countMatch = /^(\d+)\s+contribution/i.exec(text.trim());
+    tooltipCounts.set(forId, countMatch ? Number(countMatch[1]) : 0);
+  }
+
+  const dayRegex = /<td\b([^>]*)class="ContributionCalendar-day"([^>]*)><\/td>/g;
+  const days = [];
+  let dayMatch;
+  while ((dayMatch = dayRegex.exec(html)) !== null) {
+    const attrs = `${dayMatch[1]} ${dayMatch[2]}`;
+    const dateMatch = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(attrs);
+    const levelMatch = /data-level="([0-4])"/.exec(attrs);
+    const idMatch = /id="([^"]+)"/.exec(attrs);
+
+    if (!dateMatch || !levelMatch) continue;
+
+    const date = dateMatch[1];
+    const levelIndex = Number(levelMatch[1]);
+    const id = idMatch?.[1] ?? "";
+    const contributionCount = tooltipCounts.get(id) ?? 0;
+
+    days.push({
+      date,
+      contributionCount,
+      contributionLevel: LEVEL_MAP[levelIndex] ?? "NONE",
+    });
+  }
+
+  if (days.length === 0) {
+    throw new Error(`Could not parse public contribution days for "${GITHUB_USERNAME}".`);
+  }
+
+  days.sort((a, b) => a.date.localeCompare(b.date));
+
+  const weeks = [];
+  let currentWeek = [];
+  for (const day of days) {
+    const weekday = new Date(`${day.date}T00:00:00Z`).getUTCDay();
+    if (weekday === 0 && currentWeek.length > 0) {
+      weeks.push({ contributionDays: currentWeek });
+      currentWeek = [];
+    }
+    currentWeek.push(day);
+  }
+  if (currentWeek.length > 0) {
+    weeks.push({ contributionDays: currentWeek });
+  }
+
+  const parsedTotal = totalMatch
+    ? Number(totalMatch[1].replace(/,/g, ""))
+    : days.reduce((sum, d) => sum + d.contributionCount, 0);
+
+  return {
+    username: GITHUB_USERNAME,
+    lastUpdated: new Date().toISOString(),
+    range: {
+      from: days[0].date,
+      to: days[days.length - 1].date,
+    },
+    totalContributions: parsedTotal,
+    weeks,
+  };
+}
+
+async function fetchContributions() {
+  const output = TOKEN ? await fetchViaGraphQL() : await fetchViaPublicCalendar();
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, "utf8");

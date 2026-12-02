@@ -167,7 +167,7 @@ export function GithubActivity() {
           <div className="py-12 text-center text-sm text-[var(--color-espresso)]/70">
             Loading GitHub contribution activity...
           </div>
-        ) : errorMessage || !hasCalendarData || !data ? (
+        ) : errorMessage || !hasCalendarData || !data || !stats ? (
           <div className="py-10 px-6 rounded-2xl bg-[var(--color-sand)]/35 flex flex-col items-center text-center gap-4">
             <FaGithub className="w-8 h-8 text-[var(--color-mocha)]" />
             <div className="max-w-lg flex flex-col gap-1.5">
@@ -193,24 +193,12 @@ export function GithubActivity() {
             </a>
           </div>
         ) : (
-          <div className="flex flex-col gap-4 rounded-2xl bg-[var(--color-sand)]/30 p-5 sm:p-8">
-            {/* Top Bar: Interactive Day Readout & Profile Link */}
-            <div className="flex flex-wrap items-center justify-between gap-3 min-h-[2rem]">
-              <p className="text-xs sm:text-sm text-[var(--color-espresso)]/80" aria-live="polite">
-                {activeDay ? (
-                  <>
-                    <span className="font-semibold text-[var(--color-espresso)]">
-                      {formatCountLabel(activeDay.contributionCount)}
-                    </span>{" "}
-                    on{" "}
-                    <span className="text-[var(--color-mocha)] font-medium">
-                      {formatContributionDate(activeDay.date)}
-                    </span>
-                  </>
-                ) : (
-                  <span>Hover or select any day to inspect daily contributions.</span>
-                )}
-              </p>
+          <div className="flex flex-col gap-5">
+            {/* GitHub-style Calendar Header: Total contributions in the last year + profile link */}
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h3 className="text-lg sm:text-xl font-semibold font-['Space_Grotesk'] text-[var(--color-espresso)]">
+                {stats.totalContributions.toLocaleString()} contributions in the last year
+              </h3>
 
               <a
                 href={GITHUB_PROFILE_URL}
@@ -320,13 +308,21 @@ export function GithubActivity() {
               </div>
             </div>
 
-            {/* Footer Bar: Last Updated & Warm Luxury Intensity Legend */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[var(--color-sand)]/80 text-xs text-[var(--color-espresso)]/70">
-              <span>
-                {data.lastUpdated
-                  ? `Last updated: ${formatLastUpdated(data.lastUpdated)}`
-                  : "Synced daily via GitHub Actions"}
-              </span>
+            {/* Footer Bar: Active Day Readout / Last Updated & Warm Luxury Intensity Legend */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1 text-xs text-[var(--color-espresso)]/70">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span>
+                  {data.lastUpdated
+                    ? `Last updated: ${formatLastUpdated(data.lastUpdated)}`
+                    : "Synced daily via GitHub Actions"}
+                </span>
+                {activeDay && (
+                  <span className="text-[var(--color-mocha)] font-medium" aria-live="polite">
+                    {formatCountLabel(activeDay.contributionCount)} on{" "}
+                    {formatContributionDate(activeDay.date)}
+                  </span>
+                )}
+              </div>
 
               <div className="flex items-center gap-1.5 ml-auto" aria-label="Contribution intensity legend">
                 <span className="mr-1">Less</span>

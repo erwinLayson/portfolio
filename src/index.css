@@ -359,12 +359,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .contrib-level-NONE {
-  background-color: #EFE6D8;
-  box-shadow: inset 0 0 0 1px rgba(196, 154, 114, 0.22);
+  background-color: #EEE7DE;
 }
 
 .contrib-level-FIRST_QUARTILE {
-  background-color: #DFC4A6;
+  background-color: #D9C1AA;
 }
 
 .contrib-level-SECOND_QUARTILE {
@@ -372,11 +371,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .contrib-level-THIRD_QUARTILE {
-  background-color: #A17456;
+  background-color: #8C5E46;
 }
 
 .contrib-level-FOURTH_QUARTILE {
-  background-color: #734934;
+  background-color: #573A2C;
 }
 
 /* Smooth transitions */
