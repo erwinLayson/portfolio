@@ -99,7 +99,7 @@ export function AboutMeContent() {
         />
 
         <Motion.div
-          className="w-full max-w-[280px] sm:max-w-[300px] lg:max-w-full aspect-[3/4] overflow-hidden bg-[var(--color-sand)]/40 shadow-[0_14px_34px_rgba(48,37,31,0.1)]"
+          className="w-full max-w-[310px] sm:max-w-[300px] lg:max-w-full aspect-[3/4] overflow-hidden bg-[var(--color-sand)]/40 shadow-[0_14px_34px_rgba(48,37,31,0.1)]"
           initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -130,9 +130,8 @@ export function AboutMeContent() {
               <span>Technical Stack</span>
             </span>
             <HiChevronDown
-              className={`w-4 h-4 text-[var(--color-mocha)] transition-transform duration-300 ${
-                isTechOpen ? "rotate-180" : ""
-              }`}
+              className={`w-4 h-4 text-[var(--color-mocha)] transition-transform duration-300 ${isTechOpen ? "rotate-180" : ""
+                }`}
             />
           </button>
 
@@ -211,19 +210,17 @@ export function AboutMeContent() {
           {/* Soft bottom fade so collapsed text does not look abruptly cut */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-ivory)] via-[var(--color-ivory)]/85 to-transparent transition-opacity duration-300 ${
-              isBioExpanded ? "opacity-0" : "opacity-100"
-            }`}
+            className={`pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-ivory)] via-[var(--color-ivory)]/85 to-transparent transition-opacity duration-300 ${isBioExpanded ? "opacity-0" : "opacity-100"
+              }`}
           />
         </div>
 
         {/* Centered plain-text toggle with disconnected left/right lines & subtle bottom shadow */}
         <div
-          className={`w-full flex items-center gap-5 pt-2 pb-3 transition-shadow duration-300 ${
-            isBioExpanded
-              ? ""
-              : "shadow-[0_14px_24px_-16px_rgba(48,37,31,0.18)]"
-          }`}
+          className={`w-full flex items-center gap-5 pt-2 pb-3 transition-shadow duration-300 ${isBioExpanded
+            ? ""
+            : "shadow-[0_14px_24px_-16px_rgba(48,37,31,0.18)]"
+            }`}
         >
           <span aria-hidden="true" className="flex-1 h-px bg-[var(--color-champagne)]/45" />
           <button
@@ -235,9 +232,8 @@ export function AboutMeContent() {
           >
             <span>{isBioExpanded ? "Show less" : "See all"}</span>
             <HiChevronDown
-              className={`w-4 h-4 transition-transform duration-300 ${
-                isBioExpanded ? "rotate-180" : ""
-              }`}
+              className={`w-4 h-4 transition-transform duration-300 ${isBioExpanded ? "rotate-180" : ""
+                }`}
             />
           </button>
           <span aria-hidden="true" className="flex-1 h-px bg-[var(--color-champagne)]/45" />
