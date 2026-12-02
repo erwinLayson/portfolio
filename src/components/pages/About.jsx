@@ -32,6 +32,7 @@ function TechGroupItem({ group }) {
 export function AboutMeContent() {
   const prefersReducedMotion = useReducedMotion();
   const [isTechOpen, setIsTechOpen] = useState(false);
+  const [isBioExpanded, setIsBioExpanded] = useState(false);
 
   const paragraphs = [
     <>
@@ -122,7 +123,7 @@ export function AboutMeContent() {
             onClick={() => setIsTechOpen((prev) => !prev)}
             aria-expanded={isTechOpen}
             aria-controls="mobile-tech-dropdown"
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--color-sand)]/45 hover:bg-[var(--color-sand)]/70 text-[var(--color-espresso)] transition-colors duration-200 cursor-pointer"
+            className="w-full flex items-center justify-between py-2 bg-transparent border-0 text-[var(--color-espresso)] hover:text-[var(--color-mocha)] transition-colors duration-200 cursor-pointer"
           >
             <span className="flex items-center gap-2.5 text-sm font-semibold font-['Space_Grotesk'] tracking-wide">
               <HiCodeBracket className="w-4 h-4 text-[var(--color-mocha)] shrink-0" />
@@ -173,7 +174,7 @@ export function AboutMeContent() {
       </div>
 
       <div className="lg:col-span-8 max-w-3xl flex flex-col gap-5 text-[var(--color-espresso)]/85 text-base sm:text-lg leading-[1.8]">
-        {paragraphs.map((paragraph, index) => (
+        {paragraphs.slice(0, 2).map((paragraph, index) => (
           <Motion.p
             key={index}
             initial={prefersReducedMotion ? {} : { opacity: 0, y: 18 }}
@@ -184,6 +185,63 @@ export function AboutMeContent() {
             {paragraph}
           </Motion.p>
         ))}
+
+        <div className="relative">
+          <Motion.div
+            id="about-bio-more"
+            className="overflow-hidden"
+            initial={false}
+            animate={
+              prefersReducedMotion
+                ? { height: isBioExpanded ? "auto" : "4.25rem" }
+                : { height: isBioExpanded ? "auto" : "4.25rem" }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0.15 : 0.4,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <div className="flex flex-col gap-5">
+              {paragraphs.slice(2).map((paragraph, index) => (
+                <p key={index + 2}>{paragraph}</p>
+              ))}
+            </div>
+          </Motion.div>
+
+          {/* Soft bottom fade so collapsed text does not look abruptly cut */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-ivory)] via-[var(--color-ivory)]/85 to-transparent transition-opacity duration-300 ${
+              isBioExpanded ? "opacity-0" : "opacity-100"
+            }`}
+          />
+        </div>
+
+        {/* Centered plain-text toggle with disconnected left/right lines & subtle bottom shadow */}
+        <div
+          className={`w-full flex items-center gap-5 pt-2 pb-3 transition-shadow duration-300 ${
+            isBioExpanded
+              ? ""
+              : "shadow-[0_14px_24px_-16px_rgba(48,37,31,0.18)]"
+          }`}
+        >
+          <span aria-hidden="true" className="flex-1 h-px bg-[var(--color-champagne)]/45" />
+          <button
+            type="button"
+            onClick={() => setIsBioExpanded((prev) => !prev)}
+            aria-expanded={isBioExpanded}
+            aria-controls="about-bio-more"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-mocha)] hover:text-[var(--color-espresso)] transition-colors duration-200 cursor-pointer shrink-0 bg-transparent border-0 p-0"
+          >
+            <span>{isBioExpanded ? "Show less" : "See all"}</span>
+            <HiChevronDown
+              className={`w-4 h-4 transition-transform duration-300 ${
+                isBioExpanded ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+          <span aria-hidden="true" className="flex-1 h-px bg-[var(--color-champagne)]/45" />
+        </div>
       </div>
     </section>
   );
