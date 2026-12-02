@@ -5,12 +5,7 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 export function SkillSummary() {
   const prefersReducedMotion = useReducedMotion();
 
-  const allSkills = [
-    ...skills.frontend,
-    ...skills.backend,
-    ...skills.database,
-    ...skills.infrastructure,
-  ];
+  const allSkills = Object.values(skills).flat();
 
   const marqueeItems = prefersReducedMotion ? allSkills : [...allSkills, ...allSkills];
 

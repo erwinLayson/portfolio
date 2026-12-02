@@ -65,7 +65,7 @@ export function Home() {
   return (
     <>
       {/* Hero Section */}
-      <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center gap-10 pt-24 pb-24 overflow-hidden">
+      <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center gap-10 pt-24 pb-16 overflow-hidden">
         {/* Particles Background */}
         {!prefersReducedMotion && (
           <Particles
@@ -234,22 +234,6 @@ export function Home() {
 
         {/* Skill Summary Marquee inside Hero */}
         <SkillSummary />
-
-        {/* Scroll indicator */}
-        <Motion.div
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-[2]"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.8 }}
-        >
-          <Motion.div
-            className="w-6 h-10 border-2 border-[var(--color-champagne)] hover:border-[var(--color-mocha)] transition-colors duration-300 rounded-full flex justify-center p-2"
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          >
-            <div className="w-1 h-2 bg-[var(--color-mocha)] rounded-full" />
-          </Motion.div>
-        </Motion.div>
       </div>
 
       {/* About Section */}

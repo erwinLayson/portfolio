@@ -10,9 +10,11 @@ import {
   SiMongodb,
   SiMysql,
   SiNginx,
+  SiExpo,
 } from "react-icons/si";
 import { FaServer } from "react-icons/fa";
 import { VscAzure } from "react-icons/vsc";
+import { TbBrandReactNative } from "react-icons/tb";
 
 export const skills = {
   frontend: [
@@ -21,6 +23,10 @@ export const skills = {
     { icon: SiTailwindcss, name: "Tailwind", color: "text-cyan-700" },
     { icon: SiJavascript, name: "JavaScript", color: "text-amber-700" },
     { icon: SiTypescript, name: "TypeScript", color: "text-blue-700" },
+  ],
+  mobile: [
+    { icon: TbBrandReactNative, name: "React Native", color: "text-sky-700" },
+    { icon: SiExpo, name: "Expo", color: "text-[var(--color-espresso)]" },
   ],
   backend: [
     { icon: SiExpress, name: "Express.js", color: "text-[var(--color-espresso)]" },

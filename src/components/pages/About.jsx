@@ -2,12 +2,14 @@ import { useState } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import {
   HiCodeBracket,
+  HiDevicePhoneMobile,
   HiServerStack,
   HiCircleStack,
   HiCloud,
   HiChevronDown,
 } from "react-icons/hi2";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import ContentHeader from "../shared/ContentHeader";
 
 import profile from "../../assets/me.png";
@@ -31,8 +33,10 @@ function TechGroupItem({ group }) {
 
 export function AboutMeContent() {
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
   const [isTechOpen, setIsTechOpen] = useState(false);
   const [isBioExpanded, setIsBioExpanded] = useState(false);
+  const isMobileCollapsed = isMobile && !isBioExpanded;
 
   const paragraphs = [
     <>
@@ -69,6 +73,11 @@ export function AboutMeContent() {
       title: "Frontend Development",
       icon: HiCodeBracket,
       items: "React, TypeScript, Vite, Tailwind CSS",
+    },
+    {
+      title: "Mobile Development",
+      icon: HiDevicePhoneMobile,
+      items: "React Native, Expo",
     },
     {
       title: "Backend Development",
@@ -188,13 +197,9 @@ export function AboutMeContent() {
         <div className="relative">
           <Motion.div
             id="about-bio-more"
-            className="overflow-hidden"
+            className="overflow-hidden md:!h-auto md:!overflow-visible"
             initial={false}
-            animate={
-              prefersReducedMotion
-                ? { height: isBioExpanded ? "auto" : "4.25rem" }
-                : { height: isBioExpanded ? "auto" : "4.25rem" }
-            }
+            animate={{ height: isMobileCollapsed ? "4.25rem" : "auto" }}
             transition={{
               duration: prefersReducedMotion ? 0.15 : 0.4,
               ease: [0.22, 1, 0.36, 1],
@@ -207,20 +212,22 @@ export function AboutMeContent() {
             </div>
           </Motion.div>
 
-          {/* Soft bottom fade so collapsed text does not look abruptly cut */}
+          {/* Soft bottom fade on mobile when collapsed */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-ivory)] via-[var(--color-ivory)]/85 to-transparent transition-opacity duration-300 ${isBioExpanded ? "opacity-0" : "opacity-100"
-              }`}
+            className={`md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-ivory)] via-[var(--color-ivory)]/85 to-transparent transition-opacity duration-300 ${
+              isMobileCollapsed ? "opacity-100" : "opacity-0"
+            }`}
           />
         </div>
 
-        {/* Centered plain-text toggle with disconnected left/right lines & subtle bottom shadow */}
+        {/* Centered plain-text toggle with disconnected left/right lines (mobile only) */}
         <div
-          className={`w-full flex items-center gap-5 pt-2 pb-3 transition-shadow duration-300 ${isBioExpanded
-            ? ""
-            : "shadow-[0_14px_24px_-16px_rgba(48,37,31,0.18)]"
-            }`}
+          className={`md:hidden w-full flex items-center gap-5 pt-2 pb-3 transition-shadow duration-300 ${
+            isMobileCollapsed
+              ? "shadow-[0_14px_24px_-16px_rgba(48,37,31,0.18)]"
+              : ""
+          }`}
         >
           <span aria-hidden="true" className="flex-1 h-px bg-[var(--color-champagne)]/45" />
           <button
