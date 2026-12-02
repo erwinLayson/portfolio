@@ -2,6 +2,8 @@ import { motion as Motion } from "framer-motion";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import ContentHeader from "../shared/ContentHeader";
 
+import profile from "../../assets/me.png"
+
 export function AboutMeContent() {
   const prefersReducedMotion = useReducedMotion();
 
@@ -22,7 +24,7 @@ export function AboutMeContent() {
 
   return (
     <section className="py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-      <div className="lg:col-span-4">
+      <div className="lg:col-span-4 flex flex-col gap-6 items-center md:items-start">
         <ContentHeader
           eyebrow="Introduction"
           label="About"
@@ -30,6 +32,24 @@ export function AboutMeContent() {
           align="left"
           prefersReducedMotion={prefersReducedMotion}
         />
+
+        <Motion.div
+          className="w-full max-w-[280px] sm:max-w-[300px] lg:max-w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[var(--color-sand)]/40 shadow-[0_14px_34px_rgba(48,37,31,0.1)]"
+          initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <img
+            src={profile}
+            alt="Erwin B. Layson"
+            width={720}
+            height={960}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top block"
+          />
+        </Motion.div>
       </div>
 
       <div className="lg:col-span-8 max-w-3xl flex flex-col gap-6 text-[var(--color-espresso)]/85 text-base sm:text-lg leading-[1.8]">
