@@ -1,0 +1,41 @@
+name: Update GitHub Contributions
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-contributions:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch GitHub contribution activity
+        env:
+          GITHUB_USERNAME: erwinLayson
+          GH_CONTRIBUTIONS_TOKEN: ${{ secrets.GH_CONTRIBUTIONS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/fetch-github-contributions.mjs
+
+      - name: Commit updated contribution data
+        run: |
+          if [ -n "$(git status --porcelain public/data/github-contributions.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/github-contributions.json
+            git commit -m "chore: update GitHub contribution activity"
+            git push
+          else
+            echo "No changes to GitHub contribution data."
+          fi

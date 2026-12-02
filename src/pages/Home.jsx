@@ -7,6 +7,7 @@ import { AboutMeContent } from "../components/pages/About";
 import { SkillSummary } from "../components/SkillsSummary";
 import { Timeline } from "../components/pages/Timeline";
 import { Project } from "../components/pages/Projects";
+import { GithubActivity } from "../components/pages/GithubActivity";
 import { Contacts } from "../components/pages/Contacts";
 import { AnimatedSection } from "../components/shared/AnimatedSection";
 import { useIsMobile } from "../hooks/useIsMobile";
@@ -268,6 +269,11 @@ export function Home() {
         <div className="max-w-6xl mx-auto">
           <Project />
         </div>
+      </div>
+
+      {/* GitHub Activity Section */}
+      <div id="githubActivity" className="w-full bg-[var(--primary)] text-[var(--tertiary)]">
+        <GithubActivity />
       </div>
 
       {/* Contacts Section */}
