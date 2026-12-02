@@ -145,7 +145,7 @@ const SIGNAL_ROUTES = [
   },
 ];
 
-export function NetworkGlobe({ prefersReducedMotion }) {
+export function NetworkGlobe({ prefersReducedMotion, showOuterOrbit = true }) {
   return (
     <div
       aria-hidden="true"
@@ -170,38 +170,40 @@ export function NetworkGlobe({ prefersReducedMotion }) {
         </defs>
 
         {/* Outer Tilted Orbital Ellipse + Moving Orbital Signal */}
-        <g transform="rotate(-17 250 250)">
-          <ellipse
-            cx="250"
-            cy="250"
-            rx="246"
-            ry="86"
-            stroke="#C49A72"
-            strokeOpacity="0.34"
-            strokeWidth="1"
-          />
-          {!prefersReducedMotion && (
-            <>
-              <ellipse
-                cx="250"
-                cy="250"
-                rx="246"
-                ry="86"
-                stroke="#8C5E46"
-                strokeOpacity="0.42"
-                strokeWidth="1.2"
-                className="globe-lat-flow"
-              />
-              <circle r="3" fill="#8C5E46" fillOpacity="0.75">
-                <animateMotion
-                  dur="14s"
-                  repeatCount="indefinite"
-                  path="M 4 250 A 246 86 0 1 0 496 250 A 246 86 0 1 0 4 250 Z"
+        {showOuterOrbit && (
+          <g transform="rotate(-17 250 250)">
+            <ellipse
+              cx="250"
+              cy="250"
+              rx="246"
+              ry="86"
+              stroke="#C49A72"
+              strokeOpacity="0.34"
+              strokeWidth="1"
+            />
+            {!prefersReducedMotion && (
+              <>
+                <ellipse
+                  cx="250"
+                  cy="250"
+                  rx="246"
+                  ry="86"
+                  stroke="#8C5E46"
+                  strokeOpacity="0.42"
+                  strokeWidth="1.2"
+                  className="globe-lat-flow"
                 />
-              </circle>
-            </>
-          )}
-        </g>
+                <circle r="3" fill="#8C5E46" fillOpacity="0.75">
+                  <animateMotion
+                    dur="14s"
+                    repeatCount="indefinite"
+                    path="M 4 250 A 246 86 0 1 0 496 250 A 246 86 0 1 0 4 250 Z"
+                  />
+                </circle>
+              </>
+            )}
+          </g>
+        )}
 
         {/* Soft Translucent Beige Sphere */}
         <circle
@@ -365,24 +367,26 @@ export function NetworkGlobe({ prefersReducedMotion }) {
         </g>
 
         {/* Slowly Counter-Rotating Outer Orbital Ambient Nodes */}
-        <g className={prefersReducedMotion ? "" : "globe-orbit-rotate"}>
-          {GLOBE_NODES.filter((node) => node.id.startsWith("o")).map((node, idx) => (
-            <circle
-              key={node.id}
-              cx={node.x}
-              cy={node.y}
-              r={node.r}
-              fill="#C49A72"
-              fillOpacity={node.o}
-              className={prefersReducedMotion ? "" : "globe-svg-node"}
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { animationDelay: `${idx * 0.55}s` }
-              }
-            />
-          ))}
-        </g>
+        {showOuterOrbit && (
+          <g className={prefersReducedMotion ? "" : "globe-orbit-rotate"}>
+            {GLOBE_NODES.filter((node) => node.id.startsWith("o")).map((node, idx) => (
+              <circle
+                key={node.id}
+                cx={node.x}
+                cy={node.y}
+                r={node.r}
+                fill="#C49A72"
+                fillOpacity={node.o}
+                className={prefersReducedMotion ? "" : "globe-svg-node"}
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { animationDelay: `${idx * 0.55}s` }
+                }
+              />
+            ))}
+          </g>
+        )}
       </svg>
     </div>
   );

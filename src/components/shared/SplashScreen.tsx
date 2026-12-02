@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { NetworkGlobe } from "../NetworkGlobe";
 
 interface SplashScreenProps {
   isVisible: boolean;
@@ -116,52 +117,70 @@ export function SplashScreen({
               className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 flex items-center justify-center"
               style={{ transformStyle: "preserve-3d" }}
             >
-              {/* PHASE 2: 3D Network Globe (Behind Monogram) */}
-              {!prefersReducedMotion && (
-                <Motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-2 z-0 flex items-center justify-center"
-                  style={{ transform: "translateZ(-42px)", transformStyle: "preserve-3d" }}
-                  initial={{ opacity: 0, scale: 0.78 }}
-                  animate={{ opacity: 0.92, scale: 1 }}
-                  transition={{ delay: 0.15, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <div className="globe-stage w-full h-full flex items-center justify-center">
+              {/* PHASE 2: Detailed 3D Rotating Network Globe (Behind Monogram) */}
+              <Motion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 sm:-inset-5 z-0 flex items-center justify-center"
+                style={{ transform: "translateZ(-42px)", transformStyle: "preserve-3d" }}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.78 }}
+                animate={{ opacity: 0.95, scale: 1 }}
+                transition={{ delay: prefersReducedMotion ? 0 : 0.15, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {/* Detailed SVG Constellation & Signal Flow Mesh */}
+                <NetworkGlobe
+                  prefersReducedMotion={prefersReducedMotion}
+                  showOuterOrbit={false}
+                />
+
+                {/* Layered CSS 3D Meridians, Latitudes & Depth Nodes */}
+                {!prefersReducedMotion && (
+                  <div className="globe-stage absolute inset-[8%] flex items-center justify-center">
                     <div className="globe-sphere">
-                      <div className="globe-core" />
                       <div className="globe-wireframe">
                         <span className="globe-meridian" style={{ transform: "rotateY(0deg)" }} />
-                        <span className="globe-meridian" style={{ transform: "rotateY(45deg)" }}>
-                          <span className="globe-node" style={{ top: "24%", left: "92%", animationDelay: "0.2s" }} />
+                        <span className="globe-meridian" style={{ transform: "rotateY(30deg)" }}>
+                          <span className="globe-node" style={{ top: "22%", left: "91%", animationDelay: "0.2s" }} />
+                        </span>
+                        <span className="globe-meridian" style={{ transform: "rotateY(60deg)" }}>
+                          <span className="globe-node globe-node--sm" style={{ top: "74%", left: "11%", animationDelay: "0.7s" }} />
                         </span>
                         {!isMobile && (
                           <span className="globe-meridian" style={{ transform: "rotateY(90deg)" }}>
-                            <span className="globe-node globe-node--sm" style={{ top: "70%", left: "10%", animationDelay: "0.8s" }} />
+                            <span className="globe-node" style={{ top: "14%", left: "24%", animationDelay: "1.1s" }} />
                           </span>
                         )}
-                        <span className="globe-meridian" style={{ transform: "rotateY(135deg)" }}>
-                          <span className="globe-node" style={{ top: "20%", left: "16%", animationDelay: "1.3s" }} />
+                        <span className="globe-meridian" style={{ transform: "rotateY(120deg)" }}>
+                          <span className="globe-node globe-node--sm" style={{ top: "62%", left: "94%", animationDelay: "1.5s" }} />
                         </span>
+                        {!isMobile && (
+                          <span className="globe-meridian" style={{ transform: "rotateY(150deg)" }}>
+                            <span className="globe-node" style={{ top: "36%", left: "6%", animationDelay: "0.5s" }} />
+                          </span>
+                        )}
 
                         {/* Latitude parallels */}
                         <span className="globe-latitude w-full h-full" style={{ top: "50%" }} />
                         <span className="globe-latitude w-[86.6%] h-[86.6%]" style={{ top: "25%" }} />
                         <span className="globe-latitude w-[86.6%] h-[86.6%]" style={{ top: "75%" }} />
+                        <span className="globe-latitude w-[50%] h-[50%]" style={{ top: "6.7%" }} />
+                        <span className="globe-latitude w-[50%] h-[50%]" style={{ top: "93.3%" }} />
 
-                        {/* Tilted network connection arcs */}
+                        {/* Tilted 3D connection arcs */}
                         <span className="globe-arc" style={{ transform: "rotateX(58deg) rotateY(22deg)" }}>
-                          <span className="globe-node" style={{ top: "50%", left: "0%", animationDelay: "0.5s" }} />
+                          <span className="globe-node" style={{ top: "50%", left: "0%", animationDelay: "0.4s" }} />
+                          <span className="globe-node globe-node--sm" style={{ top: "12%", left: "78%", animationDelay: "1.3s" }} />
                         </span>
                         {!isMobile && (
                           <span className="globe-arc globe-arc--solid" style={{ transform: "rotateX(-48deg) rotateY(-34deg)" }}>
-                            <span className="globe-node globe-node--sm" style={{ top: "84%", left: "26%", animationDelay: "1.1s" }} />
+                            <span className="globe-node" style={{ top: "84%", left: "26%", animationDelay: "0.9s" }} />
+                            <span className="globe-node globe-node--sm" style={{ top: "20%", left: "86%", animationDelay: "1.8s" }} />
                           </span>
                         )}
                       </div>
                     </div>
                   </div>
-                </Motion.div>
-              )}
+                )}
+              </Motion.div>
 
               {/* PHASE 4/3 Orbital Ring — Back Hemisphere (Behind Monogram) */}
               {!prefersReducedMotion && (
