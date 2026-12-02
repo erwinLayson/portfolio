@@ -175,6 +175,8 @@ h6 {
   .globe-orbit,
   .globe-node,
   .globe-mesh-sway,
+  .globe-network-rotate,
+  .globe-orbit-rotate,
   .globe-svg-node,
   .globe-svg-halo,
   .globe-edge-flow,
@@ -189,6 +191,25 @@ h6 {
    ========================================================================== */
 .globe-mesh-sway {
   animation: globe-mesh-sway 18s ease-in-out infinite;
+}
+
+.globe-network-rotate {
+  transform-origin: 250px 250px;
+  animation: globe-network-rotate 55s linear infinite;
+}
+
+.globe-orbit-rotate {
+  transform-origin: 250px 250px;
+  animation: globe-network-rotate 45s linear infinite reverse;
+}
+
+@keyframes globe-network-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .globe-svg-node {
