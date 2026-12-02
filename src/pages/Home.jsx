@@ -9,6 +9,7 @@ import { Timeline } from "../components/pages/Timeline";
 import { Project } from "../components/pages/Projects";
 import { GithubActivity } from "../components/pages/GithubActivity";
 import { Contacts } from "../components/pages/Contacts";
+import { NetworkGlobe } from "../components/NetworkGlobe";
 import { AnimatedSection } from "../components/shared/AnimatedSection";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -65,7 +66,7 @@ export function Home() {
   return (
     <>
       {/* Hero Section */}
-      <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center gap-10 pt-24 pb-16 overflow-hidden">
+      <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center gap-2 md:gap-0 pt-12 pb-12 overflow-hidden">
         {/* Particles Background */}
         {!prefersReducedMotion && (
           <Particles
@@ -138,80 +139,16 @@ export function Home() {
             </Motion.div>
           </Motion.div>
 
-          {/* Editorial Profile Portrait */}
+          {/* Right Side: Large Integrated Portrait + Constellation Network Globe */}
           <Motion.div
-            className="relative flex items-center justify-center shrink-0"
+            className="order-1 md:order-2 md:col-span-6 relative flex items-end justify-center mx-auto w-[21rem] sm:w-[25rem] md:w-full md:max-w-[29rem] lg:max-w-[33rem] xl:max-w-[35rem] aspect-square"
             variants={imageVariants}
           >
-            {/* CSS-Only 3D Network Globe behind portrait */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-3 sm:-inset-4 z-0"
-              style={{
-                maskImage: "linear-gradient(to bottom, black 74%, rgba(0, 0, 0, 0.55) 88%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, black 74%, rgba(0, 0, 0, 0.55) 88%, transparent 100%)",
-              }}
-            >
-              <div className="globe-stage relative w-full h-full flex items-center justify-center">
-                {/* Grounding ambient shadow */}
-                <div className="globe-ambient-shadow absolute -bottom-3 left-1/2 -translate-x-1/2 w-[78%] h-10 rounded-full" />
+            {/* Subtle Warm Beige Sphere & Triangulated Network Globe */}
+            <NetworkGlobe prefersReducedMotion={prefersReducedMotion} />
 
-                <div className="globe-sphere">
-                  {/* Spherical radial lighting core */}
-                  <div className="globe-core" />
-
-                  {/* Rotating 3D wireframe meridians, latitudes, arcs & nodes */}
-                  <div className="globe-wireframe">
-                    {/* Longitude meridians */}
-                    <span className="globe-meridian" style={{ transform: "rotateY(0deg)" }} />
-                    <span className="globe-meridian" style={{ transform: "rotateY(36deg)" }}>
-                      <span className="globe-node" style={{ top: "24%", left: "92%", animationDelay: "0.4s" }} />
-                    </span>
-                    <span className="globe-meridian" style={{ transform: "rotateY(72deg)" }}>
-                      <span className="globe-node globe-node--sm" style={{ top: "70%", left: "8%", animationDelay: "1.3s" }} />
-                    </span>
-                    <span className="globe-meridian" style={{ transform: "rotateY(108deg)" }}>
-                      <span className="globe-node" style={{ top: "18%", left: "16%", animationDelay: "2.1s" }} />
-                    </span>
-                    <span className="globe-meridian" style={{ transform: "rotateY(144deg)" }}>
-                      <span className="globe-node globe-node--sm" style={{ top: "62%", left: "95%", animationDelay: "0.9s" }} />
-                    </span>
-
-                    {/* Latitude parallels placed mathematically on the sphere */}
-                    <span className="globe-latitude w-full h-full" style={{ top: "50%" }} />
-                    <span className="globe-latitude w-[86.6%] h-[86.6%]" style={{ top: "25%" }} />
-                    <span className="globe-latitude w-[86.6%] h-[86.6%]" style={{ top: "75%" }} />
-                    <span className="globe-latitude w-[50%] h-[50%]" style={{ top: "6.7%" }} />
-                    <span className="globe-latitude w-[50%] h-[50%]" style={{ top: "93.3%" }} />
-
-                    {/* Curved network connection paths */}
-                    <span className="globe-arc" style={{ transform: "rotateX(58deg) rotateY(22deg)" }}>
-                      <span className="globe-node" style={{ top: "50%", left: "0%", animationDelay: "1.7s" }} />
-                      <span className="globe-node globe-node--sm" style={{ top: "12%", left: "78%", animationDelay: "2.8s" }} />
-                    </span>
-                    <span className="globe-arc globe-arc--solid" style={{ transform: "rotateX(-48deg) rotateY(-34deg)" }}>
-                      <span className="globe-node" style={{ top: "86%", left: "26%", animationDelay: "0.6s" }} />
-                      <span className="globe-node globe-node--sm" style={{ top: "20%", left: "86%", animationDelay: "2.2s" }} />
-                    </span>
-                  </div>
-
-                  {/* Orbital arcs surrounding the globe */}
-                  <span className="globe-orbit globe-orbit--primary">
-                    <span className="globe-node" style={{ top: "50%", left: "0%", animationDelay: "1.1s" }} />
-                  </span>
-                  <span className="globe-orbit globe-orbit--secondary">
-                    <span className="globe-node globe-node--sm" style={{ top: "14%", left: "84%", animationDelay: "2.5s" }} />
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className={`relative z-10 w-60 sm:w-64 md:w-76 lg:w-[22rem] xl:w-[24rem] aspect-square ${
-                prefersReducedMotion ? "" : "animate-float"
-              }`}
-            >
+            {/* Large Foreground Portrait aligned to the bottom of the network globe (8% from bottom) */}
+            <div className="relative z-10 w-[84%] sm:w-[86%] aspect-square mb-[8%]">
               <img
                 src={profile}
                 alt="Erwin B. Layson"
@@ -220,15 +157,23 @@ export function Home() {
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="w-full h-full object-cover object-top drop-shadow-[0_18px_30px_rgba(48,37,31,0.14)]"
+                className="w-full h-full object-cover object-top"
                 style={{
                   maskImage:
-                    "linear-gradient(to bottom, black 72%, rgba(0, 0, 0, 0.78) 85%, transparent 100%)",
+                    "linear-gradient(to bottom, black 62%, rgba(0, 0, 0, 0.74) 82%, transparent 98%), linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
                   WebkitMaskImage:
-                    "linear-gradient(to bottom, black 72%, rgba(0, 0, 0, 0.78) 85%, transparent 100%)",
+                    "linear-gradient(to bottom, black 62%, rgba(0, 0, 0, 0.74) 82%, transparent 98%), linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+                  maskComposite: "intersect",
+                  WebkitMaskComposite: "source-in",
                 }}
               />
             </div>
+
+            {/* Seamless Warm Ivory bottom mist aligned across the globe & portrait baseline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] z-20 bg-gradient-to-t from-[var(--color-ivory)] from-30% via-[var(--color-ivory)]/80 via-60% to-transparent"
+            />
           </Motion.div>
         </Motion.div>
 

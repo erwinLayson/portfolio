@@ -11,18 +11,18 @@
   --primary-dark: var(--color-sand);
   --secondary: var(--color-mocha);
   --tertiary: var(--color-espresso);
-  
+
   /* Warm luxury subtle shadows & accents */
   --glow-accent: rgba(196, 154, 114, 0.35);
   --glow-accent-soft: rgba(196, 154, 114, 0.18);
   --glow-accent-intense: rgba(140, 94, 70, 0.4);
-  
+
   /* Soft Sand Surfaces */
   --glass-bg: rgba(232, 216, 195, 0.85);
   --glass-bg-light: rgba(248, 243, 235, 0.7);
   --glass-border: rgba(196, 154, 114, 0.4);
   --glass-border-hover: rgba(140, 94, 70, 0.65);
-  
+
   /* Fonts */
   --font-heading: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -47,7 +47,12 @@ body {
   color: var(--tertiary);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
 }
 
@@ -78,9 +83,12 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Pulse animation for profile */
 @keyframes pulse-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 10px 25px rgba(48, 37, 31, 0.12), 0 0 30px var(--glow-accent-soft);
   }
+
   50% {
     box-shadow: 0 14px 35px rgba(48, 37, 31, 0.18), 0 0 45px var(--glow-accent);
   }
@@ -92,9 +100,12 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Float animation */
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -109,6 +120,7 @@ h1, h2, h3, h4, h5, h6 {
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -147,6 +159,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -154,14 +167,116 @@ h1, h2, h3, h4, h5, h6 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  
+
   .animate-pulse-glow,
   .animate-float,
   .animate-marquee-rtl,
   .globe-wireframe,
   .globe-orbit,
-  .globe-node {
+  .globe-node,
+  .globe-mesh-sway,
+  .globe-svg-node,
+  .globe-svg-halo,
+  .globe-edge-flow,
+  .globe-edge-flow-reverse,
+  .globe-lat-flow {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Hero Constellation Network Globe Animation
+   ========================================================================== */
+.globe-mesh-sway {
+  animation: globe-mesh-sway 18s ease-in-out infinite;
+}
+
+.globe-svg-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: globe-svg-node-pulse 3.6s ease-in-out infinite;
+}
+
+.globe-svg-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: globe-svg-halo-pulse 3.6s ease-out infinite;
+}
+
+.globe-edge-flow {
+  stroke-dasharray: 12 40;
+  animation: globe-edge-flow 4.2s linear infinite;
+}
+
+.globe-edge-flow-reverse {
+  stroke-dasharray: 10 42;
+  animation: globe-edge-flow-reverse 4.8s linear infinite;
+}
+
+.globe-lat-flow {
+  stroke-dasharray: 14 18;
+  animation: globe-lat-flow 16s linear infinite;
+}
+
+@keyframes globe-mesh-sway {
+  0%, 100% {
+    transform: rotate(-1.5deg) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.015);
+  }
+}
+
+@keyframes globe-svg-node-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes globe-svg-halo-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes globe-edge-flow {
+  0% {
+    stroke-dashoffset: 52;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes globe-edge-flow-reverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 52;
+  }
+}
+
+@keyframes globe-lat-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -128;
   }
 }
 
@@ -173,12 +288,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .globe-ambient-shadow {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(48, 37, 31, 0.14) 0%,
-    rgba(140, 94, 70, 0.08) 42%,
-    transparent 72%
-  );
+  background: radial-gradient(ellipse at center,
+      rgba(48, 37, 31, 0.14) 0%,
+      rgba(140, 94, 70, 0.08) 42%,
+      transparent 72%);
   filter: blur(10px);
 }
 
@@ -196,19 +309,17 @@ h1, h2, h3, h4, h5, h6 {
   inset: 0;
   border-radius: 9999px;
   background:
-    radial-gradient(
-      circle at 30% 26%,
-      rgba(248, 243, 235, 0.95) 0%,
-      rgba(232, 216, 195, 0.72) 28%,
-      rgba(196, 154, 114, 0.34) 64%,
-      rgba(140, 94, 70, 0.24) 86%,
-      rgba(48, 37, 31, 0.2) 100%
-    );
+    radial-gradient(circle at 32% 28%,
+      rgba(248, 243, 235, 0.96) 0%,
+      rgba(232, 216, 195, 0.68) 32%,
+      rgba(196, 154, 114, 0.26) 68%,
+      rgba(140, 94, 70, 0.16) 88%,
+      rgba(48, 37, 31, 0.12) 100%);
   box-shadow:
-    inset -16px -20px 38px rgba(48, 37, 31, 0.15),
-    inset 14px 16px 30px rgba(248, 243, 235, 0.8),
-    0 20px 44px rgba(48, 37, 31, 0.09);
-  border: 1px solid rgba(196, 154, 114, 0.32);
+    inset -14px -18px 34px rgba(48, 37, 31, 0.1),
+    inset 12px 14px 28px rgba(248, 243, 235, 0.85),
+    0 18px 40px rgba(48, 37, 31, 0.07);
+  border: 1px solid rgba(196, 154, 114, 0.34);
 }
 
 /* 3D Rotating Network Cage */
@@ -217,14 +328,14 @@ h1, h2, h3, h4, h5, h6 {
   inset: 0;
   border-radius: 9999px;
   transform-style: preserve-3d;
-  animation: globe-spin 38s linear infinite;
+  animation: globe-spin 42s linear infinite;
 }
 
 .globe-meridian {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 1px solid rgba(140, 94, 70, 0.18);
+  border: 1px solid rgba(140, 94, 70, 0.14);
   transform-style: preserve-3d;
 }
 
@@ -232,7 +343,7 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   left: 50%;
   border-radius: 9999px;
-  border: 1px solid rgba(196, 154, 114, 0.26);
+  border: 1px solid rgba(196, 154, 114, 0.22);
   transform-style: preserve-3d;
   transform: translate(-50%, -50%) rotateX(90deg);
 }
@@ -241,32 +352,32 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   inset: 1%;
   border-radius: 9999px;
-  border: 1px dashed rgba(140, 94, 70, 0.28);
+  border: 1px dashed rgba(140, 94, 70, 0.2);
   transform-style: preserve-3d;
 }
 
 .globe-arc--solid {
   border-style: solid;
-  border-color: rgba(196, 154, 114, 0.36);
+  border-color: rgba(196, 154, 114, 0.26);
 }
 
 /* Glowing Network Nodes */
 .globe-node {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   border-radius: 9999px;
   background: radial-gradient(circle, #F8F3EB 20%, #C49A72 75%, #8C5E46 100%);
   box-shadow:
-    0 0 8px rgba(196, 154, 114, 0.7),
-    0 0 16px rgba(248, 243, 235, 0.85);
+    0 0 6px rgba(196, 154, 114, 0.55),
+    0 0 12px rgba(248, 243, 235, 0.75);
   transform: translate(-50%, -50%);
   animation: globe-node-pulse 4.5s ease-in-out infinite;
 }
 
 .globe-node--sm {
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
 }
 
 /* Outer Orbital Arcs */
@@ -296,6 +407,7 @@ h1, h2, h3, h4, h5, h6 {
   0% {
     transform: rotateX(-14deg) rotateZ(8deg) rotateY(0deg);
   }
+
   100% {
     transform: rotateX(-14deg) rotateZ(8deg) rotateY(360deg);
   }
@@ -305,6 +417,7 @@ h1, h2, h3, h4, h5, h6 {
   0% {
     transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
   }
+
   100% {
     transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
   }
@@ -314,16 +427,20 @@ h1, h2, h3, h4, h5, h6 {
   0% {
     transform: rotateX(62deg) rotateY(24deg) rotateZ(0deg);
   }
+
   100% {
     transform: rotateX(62deg) rotateY(24deg) rotateZ(360deg);
   }
 }
 
 @keyframes globe-node-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.55;
     transform: translate(-50%, -50%) scale(0.92);
   }
+
   50% {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1.2);
@@ -387,12 +504,10 @@ h1, h2, h3, h4, h5, h6 {
    Cinematic 3D Splash Screen Helpers (Warm Bronze & Champagne)
    ========================================================================== */
 .splash-ambient-glow {
-  background: radial-gradient(
-    circle at 50% 44%,
-    rgba(196, 154, 114, 0.22) 0%,
-    rgba(169, 120, 86, 0.1) 36%,
-    rgba(248, 243, 235, 0) 70%
-  );
+  background: radial-gradient(circle at 50% 44%,
+      rgba(196, 154, 114, 0.22) 0%,
+      rgba(169, 120, 86, 0.1) 36%,
+      rgba(248, 243, 235, 0) 70%);
 }
 
 .splash-metallic-ring {
@@ -400,16 +515,14 @@ h1, h2, h3, h4, h5, h6 {
   border: 2px solid transparent;
   background:
     linear-gradient(var(--color-ivory), var(--color-ivory)) padding-box,
-    conic-gradient(
-      from 210deg,
+    conic-gradient(from 210deg,
       rgba(87, 58, 44, 0.75) 0deg,
       rgba(196, 154, 114, 0.95) 65deg,
       rgba(248, 243, 235, 0.95) 95deg,
       rgba(169, 120, 86, 0.85) 140deg,
       rgba(140, 94, 70, 0.3) 220deg,
       rgba(196, 154, 114, 0.8) 310deg,
-      rgba(87, 58, 44, 0.75) 360deg
-    ) border-box;
+      rgba(87, 58, 44, 0.75) 360deg) border-box;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -430,11 +543,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .splash-sheen-sweep {
-  background: linear-gradient(
-    112deg,
-    transparent 28%,
-    rgba(248, 243, 235, 0.65) 48%,
-    rgba(196, 154, 114, 0.35) 54%,
-    transparent 72%
-  );
+  background: linear-gradient(112deg,
+      transparent 28%,
+      rgba(248, 243, 235, 0.65) 48%,
+      rgba(196, 154, 114, 0.35) 54%,
+      transparent 72%);
 }
