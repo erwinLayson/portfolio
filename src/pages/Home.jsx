@@ -5,7 +5,6 @@ import { loadSlim } from '@tsparticles/slim';
 
 import { AboutMeContent } from "../components/pages/About";
 import { SkillSummary } from "../components/SkillsSummary";
-import { Languages } from "../components/pages/Languages";
 import { Timeline } from "../components/pages/Timeline";
 import { Project } from "../components/pages/Projects";
 import { Contacts } from "../components/pages/Contacts";
@@ -64,7 +63,7 @@ export function Home() {
   return (
     <>
       {/* Hero Section */}
-      <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center overflow-hidden mt-10">
+      <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center gap-10 pt-24 pb-24 overflow-hidden">
         {/* Particles Background */}
         {!prefersReducedMotion && (
           <Particles
@@ -155,9 +154,12 @@ export function Home() {
           </motion.div>
         </motion.div>
 
+        {/* Skill Summary Marquee inside Hero */}
+        <SkillSummary />
+
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-[2]"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-[2]"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.8 }}
@@ -173,17 +175,9 @@ export function Home() {
       </div>
 
       {/* About Section */}
-      <div id="aboutMe" className="min-h-screen w-full bg-[var(--primary)] p-4 md:p-10 text-[var(--tertiary)]">
+      <div id="aboutMe" className="w-full bg-[var(--primary)] p-4 md:p-10 text-[var(--tertiary)]">
         <AnimatedSection className="flex flex-col gap-10 p-5 max-w-6xl mx-auto">
           <AboutMeContent />
-          <SkillSummary />
-        </AnimatedSection>
-      </div>
-
-      {/* Languages Section */}
-      <div id="languages" className="min-h-full w-full p-4 md:p-10 bg-[var(--primary)] text-[var(--tertiary)]">
-        <AnimatedSection className="flex flex-col p-5 gap-10 max-w-6xl mx-auto" delay={0.1}>
-          <Languages />
         </AnimatedSection>
       </div>
 
@@ -193,7 +187,7 @@ export function Home() {
       </div>
 
       {/* Projects Section */}
-      <div id="projects" className="min-h-screen w-full p-4 md:p-10 bg-[var(--primary)] text-[var(--tertiary)]">
+      <div id="projects" className="w-full p-4 md:p-10 bg-[var(--primary)] text-[var(--tertiary)]">
         <div className="max-w-6xl mx-auto">
           <Project />
         </div>

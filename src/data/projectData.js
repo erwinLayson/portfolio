@@ -1,27 +1,68 @@
 import { osas, gradeSync, p2pBus } from "../assets/index";
+import {
+  SiReact,
+  SiNodedotjs,
+  SiExpress,
+  SiMysql,
+  SiMongodb,
+  SiSocketdotio,
+  SiJsonwebtokens,
+  SiTailwindcss,
+  SiVercel,
+} from "react-icons/si";
+import { FaGraduationCap, FaSchool, FaBus } from "react-icons/fa";
 
 export const Projects = [
   {
-    projectTitle: "SKSU Osas Scholarship Application and Management System",
-    image: osas,
-    description: "I developed a full-stack Scholarship Application and Management System where students can apply online, and administrators can review applications, manage requirements, and track student status and GWA. The system was built using React, Node.js, Express.js, RESTful APIs, JWT authentication, and MySQL (via XAMPP). This project was created for academic purposes and is intended for use by the SKSU OSAS organization.",
-    codeLink: "https://github.com/erwinLayson/OSAS-Scholarship-information-System",
-    siteLink: "https://osas-frontend.vercel.app/home"
-  },
-
-  {
-    projectTitle: "GradeSync - School Grade Management System",
+    category: "Academic System",
+    categoryIcon: FaSchool,
+    projectTitle: "GradeSync",
+    subtitle: "Streamlining Grading and Report Management for Schools",
     image: gradeSync,
-    description: `Developed GradeSync for Abang-Suizo Integrated School to streamline academic grade recording, management, and tracking. Built with a modern web interface to help teachers and school staff efficiently manage student grades and academic records in a centralized, user-friendly platform.`,
+    description:
+      "A modern web application designed for Abang-Suizo Integrated School to manage student grades, academic records, and class reports efficiently in one centralized platform.",
+    techStack: [
+      { name: "React", icon: SiReact },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Vercel", icon: SiVercel },
+    ],
     codeLink: "https://github.com/erwinLayson/gradeSync-client-side",
-    siteLink: "https://abang-suizo-integrated-school.vercel.app/"
+    siteLink: "https://abang-suizo-integrated-school.vercel.app/",
   },
   {
-    projectTitle: "P2P Bus tracking System",
-    image: p2pBus,
-    description: `Developed a full-stack P2P Bus Tracking System using React, Node.js, Express.js, and MongoDB to track buses in real time. Implemented RESTful APIs, JWT-based authentication, and Socket.io for secure and real-time communication. Integrated OpenStreetMap and external APIs for accurate bus location and provincial data.`,
-    codeLink: "https://github.com/erwinLayson/P2P-bus-tracking-System",
-    siteLink: "https://erwinlayson.github.io/P2P-bus-tracking-system-client-side/"
+    category: "Academic System",
+    categoryIcon: FaGraduationCap,
+    projectTitle: "SKSU OSAS Scholarship",
+    subtitle: "Scholarship Application and Management System",
+    image: osas,
+    description:
+      "A full-stack scholarship platform where students apply online and administrators review applications, manage requirements, and track student status and GWA.",
+    techStack: [
+      { name: "React", icon: SiReact },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "MySQL", icon: SiMysql },
+      { name: "JWT", icon: SiJsonwebtokens },
+    ],
+    codeLink: "https://github.com/erwinLayson/OSAS-Scholarship-information-System",
+    siteLink: "https://osas-frontend.vercel.app/home",
   },
-
-]
+  {
+    category: "Real-Time Transit",
+    categoryIcon: FaBus,
+    projectTitle: "P2P Bus Tracking",
+    subtitle: "Real-Time Bus Location & Provincial Route Monitoring",
+    image: p2pBus,
+    description:
+      "A full-stack point-to-point bus tracking platform featuring live location updates, RESTful APIs, JWT authentication, and OpenStreetMap integration.",
+    techStack: [
+      { name: "React", icon: SiReact },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Socket.io", icon: SiSocketdotio },
+    ],
+    codeLink: "https://github.com/erwinLayson/P2P-bus-tracking-System",
+    siteLink: "https://erwinlayson.github.io/P2P-bus-tracking-system-client-side/",
+  },
+];

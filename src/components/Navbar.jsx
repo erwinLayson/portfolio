@@ -12,7 +12,6 @@ export function Navbar() {
   const sidebar = [
     { route: "home", label: "Home" },
     { route: "aboutMe", label: "About Me" },
-    { route: "languages", label: "Languages" },
     { route: "timeline", label: "Experience" },
     { route: "projects", label: "Projects" },
     { route: "contacts", label: "Contact" },
@@ -77,7 +76,7 @@ export function Navbar() {
       <motion.header
         className={`flex justify-between items-center px-6 z-50 py-4 fixed top-0 w-full transition-all duration-500 ${
           isScrolled
-            ? "bg-[var(--color-ivory)]/90 backdrop-blur-xl border-b border-[var(--glass-border)] shadow-sm shadow-[var(--color-espresso)]/10"
+            ? "bg-[var(--color-ivory)]/90 backdrop-blur-md border-b border-[var(--color-sand)]/70"
             : "bg-transparent"
         }`}
         initial={{ y: -100 }}
@@ -93,9 +92,10 @@ export function Navbar() {
 
         {/* Mobile menu button */}
         <motion.button
-          className="block md:hidden p-2 rounded-lg glass-card cursor-pointer"
+          className="block md:hidden p-2 rounded-lg hover:bg-[var(--color-sand)]/60 transition-colors cursor-pointer"
           onClick={() => setNavIsopen((prev) => !prev)}
           whileTap={{ scale: 0.9 }}
+          aria-label="Toggle navigation menu"
         >
           {navIsOpen ? (
             <XMarkIcon className="h-6 w-6 text-[var(--color-espresso)]" />
@@ -121,7 +121,7 @@ export function Navbar() {
       <AnimatePresence>
         {navIsOpen && (
           <motion.nav
-            className="fixed right-4 top-20 z-40 md:hidden glass-card p-4 min-w-[200px]"
+            className="fixed right-4 top-20 z-40 md:hidden bg-[var(--color-ivory)]/95 backdrop-blur-lg border border-[var(--color-sand)] rounded-2xl shadow-md p-4 min-w-[200px]"
             variants={menuVariants}
             initial="closed"
             animate="open"

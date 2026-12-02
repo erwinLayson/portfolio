@@ -1,98 +1,135 @@
-import { FaCode, FaExternalLinkAlt } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { FaArrowRight, FaGithub } from "react-icons/fa";
+import { motion as Motion } from "framer-motion";
 
 // Custom hooks
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
-import Article from "./shared/Article";
-
 export default function ProjectCard({ project, index }) {
   const prefersReducedMotion = useReducedMotion();
+  const isEven = index % 2 === 0;
+  const CategoryIcon = project.categoryIcon;
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 60 },
+    hidden: { opacity: 0, y: 40 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.6,
-        delay: index * 0.15,
+        delay: index * 0.12,
         ease: [0.25, 0.46, 0.45, 0.94],
       },
     },
   };
 
   return (
-    <Article 
-      className="glass-card p-6 group overflow-hidden h-full flex flex-col"
+    <Motion.article
+      className={`group flex flex-col ${
+        isEven ? "lg:flex-row" : "lg:flex-row-reverse"
+      } items-center gap-8 lg:gap-12`}
       variants={prefersReducedMotion ? {} : cardVariants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-50px" }}
-      whileHover={prefersReducedMotion ? {} : { y: -8, transition: { duration: 0.3 } }}
-      children={
-        <>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-2 h-2 rounded-full bg-[var(--color-champagne)] animate-pulse" />
-            <h3 className="text-xl md:text-2xl font-bold font-['Space_Grotesk'] text-[var(--color-espresso)] group-hover:text-[var(--color-mocha)] transition-colors">
+    >
+      {/* Visual Mockup Showcase Panel */}
+      <div className="relative w-full lg:w-[48%] p-5 sm:p-7 flex items-center justify-center overflow-hidden rounded-2xl bg-[var(--color-sand)]/55">
+        {/* Framed Project Preview preserving original screenshot proportions */}
+        <a
+          href={project.siteLink || project.codeLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.projectTitle}`}
+          className="relative z-10 w-full rounded-xl overflow-hidden shadow-[0_14px_34px_rgba(48,37,31,0.12)] bg-[var(--color-ivory)] block"
+        >
+          <img
+            src={project.image}
+            alt={project.projectTitle}
+            className="w-full h-auto object-contain block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            loading="lazy"
+          />
+        </a>
+      </div>
+
+      {/* Content Details Panel */}
+      <div className="w-full lg:w-[52%] flex flex-col justify-between gap-6">
+        <div className="flex flex-col gap-3">
+          {/* Category Label */}
+          <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[var(--color-sand)]/70 text-xs font-medium text-[var(--color-espresso)]">
+            {CategoryIcon && <CategoryIcon className="w-3.5 h-3.5 text-[var(--color-mocha)]" />}
+            <span>{project.category}</span>
+          </div>
+
+          {/* Title & Tagline */}
+          <div>
+            <h3 className="text-2xl sm:text-3xl font-bold font-['Space_Grotesk'] text-[var(--color-espresso)] group-hover:text-[var(--color-mocha)] transition-colors">
               {project.projectTitle}
             </h3>
+            {project.subtitle && (
+              <p className="text-[var(--color-mocha)] font-semibold text-sm sm:text-base mt-1">
+                {project.subtitle}
+              </p>
+            )}
           </div>
 
-          <div className="flex flex-col gap-6 flex-1">
-            {/* Image Container */}
-            <div className="relative overflow-hidden rounded-xl w-full flex-shrink-0">
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-espresso)]/40 via-transparent to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <motion.img
-                src={project.image}
-                alt={project.projectTitle}
-                className="w-full aspect-video object-cover rounded-xl"
-                loading="lazy"
-                whileHover={prefersReducedMotion ? {} : { scale: 1.05 }}
-                transition={{ duration: 0.4 }}
-              />
-              {/* Blur placeholder effect */}
-              <div className="absolute inset-0 bg-[var(--color-champagne)]/5 backdrop-blur-[2px] opacity-0 group-hover:opacity-0 transition-opacity" />
-            </div>
+          {/* Description */}
+          <p className="text-[var(--color-espresso)]/80 text-sm sm:text-base leading-relaxed">
+            {project.description}
+          </p>
+        </div>
 
-            {/* Content Container */}
-            <div className="flex flex-col gap-5 flex-1">
-              {/* Description */}
-              <div className="bg-[var(--color-ivory)]/80 border border-[var(--glass-border)] rounded-xl p-5 flex-1">
-                <p className="text-[var(--color-espresso)]/85 leading-relaxed text-sm md:text-base max-h-[12rem] overflow-y-auto scrollbar-hide">
-                  {project.description}
-                </p>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3">
-                <motion.a
-                  href={project.codeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-6 py-3 bg-[var(--color-mocha)] hover:bg-[var(--color-espresso)] text-white font-semibold rounded-lg transition-all duration-300 flex-1"
-                  whileHover={prefersReducedMotion ? {} : { scale: 1.03, boxShadow: "0 6px 20px rgba(140, 94, 70, 0.3)" }}
-                  whileTap={{ scale: 0.97 }}
+        {/* Bottom Bar: Tech Stack Badges & Action Links */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+          <div className="flex flex-wrap items-center gap-2">
+            {project.techStack?.map((tech) => {
+              const TechIcon = tech.icon;
+              return (
+                <span
+                  key={tech.name}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-sand)]/70 text-xs font-medium text-[var(--color-espresso)]"
                 >
-                  <FaCode className="w-4 h-4" />
-                  View Code
-                </motion.a>
-                <motion.a
-                  href={project.siteLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-6 py-3 border border-[var(--color-mocha)] text-[var(--color-espresso)] hover:bg-[var(--color-ivory)] font-semibold rounded-lg transition-all duration-300 flex-1"
-                  whileHover={prefersReducedMotion ? {} : { scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <FaExternalLinkAlt className="w-4 h-4" />
-                  Live Demo
-                </motion.a>
-              </div>
-            </div>
+                  {TechIcon && <TechIcon className="w-3.5 h-3.5 text-[var(--color-mocha)]" />}
+                  {tech.name}
+                </span>
+              );
+            })}
           </div>
-        </>
-      }
-    />
+
+          {/* Action Buttons */}
+          <div className="flex items-center gap-2.5 ml-auto">
+            {project.codeLink && (
+              <Motion.a
+                href={project.codeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="View Source Code"
+                aria-label={`View ${project.projectTitle} source code on GitHub`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--color-champagne)]/50 bg-[var(--color-ivory)] text-[var(--color-espresso)] hover:bg-[var(--color-sand)] text-xs font-semibold transition-colors duration-300"
+                whileHover={prefersReducedMotion ? {} : { scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <FaGithub className="w-3.5 h-3.5" />
+                <span>Code</span>
+              </Motion.a>
+            )}
+
+            {project.siteLink && (
+              <Motion.a
+                href={project.siteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="View Live Demo"
+                aria-label={`Open ${project.projectTitle} live demo`}
+                className="group/btn w-10 h-10 rounded-full border border-[var(--color-champagne)]/60 bg-[var(--color-ivory)] text-[var(--color-mocha)] hover:bg-[var(--color-mocha)] hover:text-white hover:border-[var(--color-mocha)] flex items-center justify-center transition-colors duration-300"
+                whileHover={prefersReducedMotion ? {} : { scale: 1.06 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <FaArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+              </Motion.a>
+            )}
+          </div>
+        </div>
+      </div>
+    </Motion.article>
   );
 }
