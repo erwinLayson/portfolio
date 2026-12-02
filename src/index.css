@@ -382,3 +382,59 @@ h1, h2, h3, h4, h5, h6 {
 .transition-default {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* ==========================================================================
+   Cinematic 3D Splash Screen Helpers (Warm Bronze & Champagne)
+   ========================================================================== */
+.splash-ambient-glow {
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(196, 154, 114, 0.22) 0%,
+    rgba(169, 120, 86, 0.1) 36%,
+    rgba(248, 243, 235, 0) 70%
+  );
+}
+
+.splash-metallic-ring {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--color-ivory), var(--color-ivory)) padding-box,
+    conic-gradient(
+      from 210deg,
+      rgba(87, 58, 44, 0.75) 0deg,
+      rgba(196, 154, 114, 0.95) 65deg,
+      rgba(248, 243, 235, 0.95) 95deg,
+      rgba(169, 120, 86, 0.85) 140deg,
+      rgba(140, 94, 70, 0.3) 220deg,
+      rgba(196, 154, 114, 0.8) 310deg,
+      rgba(87, 58, 44, 0.75) 360deg
+    ) border-box;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.splash-metallic-ring--back {
+  clip-path: inset(0 0 50% 0);
+}
+
+.splash-metallic-ring--front {
+  clip-path: inset(50% 0 0 0);
+}
+
+.splash-sheen-sweep {
+  background: linear-gradient(
+    112deg,
+    transparent 28%,
+    rgba(248, 243, 235, 0.65) 48%,
+    rgba(196, 154, 114, 0.35) 54%,
+    transparent 72%
+  );
+}
