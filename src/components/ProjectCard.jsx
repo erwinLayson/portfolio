@@ -24,32 +24,28 @@ export default function ProjectCard({ project, index }) {
 
   return (
     <Motion.article
-      className={`group flex flex-col ${
-        isEven ? "lg:flex-row" : "lg:flex-row-reverse"
-      } items-center gap-8 lg:gap-12`}
+      className={`group flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"
+        } items-center gap-8 lg:gap-12`}
       variants={prefersReducedMotion ? {} : cardVariants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-50px" }}
     >
-      {/* Visual Mockup Showcase Panel */}
-      <div className="relative w-full lg:w-[48%] p-5 sm:p-7 flex items-center justify-center overflow-hidden rounded-2xl bg-[var(--color-sand)]/55">
-        {/* Framed Project Preview preserving original screenshot proportions */}
-        <a
-          href={project.siteLink || project.codeLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${project.projectTitle}`}
-          className="relative z-10 w-full rounded-xl overflow-hidden shadow-[0_14px_34px_rgba(48,37,31,0.12)] bg-[var(--color-ivory)] block"
-        >
-          <img
-            src={project.image}
-            alt={project.projectTitle}
-            className="w-full h-auto object-contain block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            loading="lazy"
-          />
-        </a>
-      </div>
+      {/* Borderless Project Preview preserving original screenshot proportions */}
+      <a
+        href={project.siteLink || project.codeLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.projectTitle}`}
+        className="w-full lg:w-[48%] overflow-hidden shadow-[0_14px_34px_rgba(48,37,31,0.12)] block"
+      >
+        <img
+          src={project.image}
+          alt={project.projectTitle}
+          className="w-full h-auto object-contain block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          loading="lazy"
+        />
+      </a>
 
       {/* Content Details Panel */}
       <div className="w-full lg:w-[52%] flex flex-col justify-between gap-6">
