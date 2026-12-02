@@ -8,6 +8,15 @@ export default function ProjectCard({ project, index }) {
   const prefersReducedMotion = useReducedMotion();
   const isEven = index % 2 === 0;
   const CategoryIcon = project.categoryIcon;
+  const trimmedCodeLink = project.codeLink?.trim() || "";
+  const trimmedSiteLink = project.siteLink?.trim() || "";
+  const isCodeEnabled = Boolean(trimmedCodeLink) && project.enableCodeLink !== false;
+  const isLiveDemoEnabled = Boolean(trimmedSiteLink) && project.enableSiteLink !== false;
+  const previewHref = isLiveDemoEnabled
+    ? trimmedSiteLink
+    : isCodeEnabled
+      ? trimmedCodeLink
+      : undefined;
 
   const cardVariants = {
     hidden: { opacity: 0, y: 40 },
@@ -22,6 +31,15 @@ export default function ProjectCard({ project, index }) {
     },
   };
 
+  const previewImage = (
+    <img
+      src={project.image}
+      alt={project.projectTitle}
+      className="w-full h-auto object-contain block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+      loading="lazy"
+    />
+  );
+
   return (
     <Motion.article
       className={`group flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"
@@ -32,20 +50,21 @@ export default function ProjectCard({ project, index }) {
       viewport={{ once: true, margin: "-50px" }}
     >
       {/* Borderless Project Preview preserving original screenshot proportions */}
-      <a
-        href={project.siteLink || project.codeLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open ${project.projectTitle}`}
-        className="w-full lg:w-[48%] overflow-hidden shadow-[0_14px_34px_rgba(48,37,31,0.12)] block"
-      >
-        <img
-          src={project.image}
-          alt={project.projectTitle}
-          className="w-full h-auto object-contain block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          loading="lazy"
-        />
-      </a>
+      {previewHref ? (
+        <a
+          href={previewHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.projectTitle}`}
+          className="w-full lg:w-[48%] overflow-hidden shadow-[0_14px_34px_rgba(48,37,31,0.12)] block"
+        >
+          {previewImage}
+        </a>
+      ) : (
+        <div className="w-full lg:w-[48%] overflow-hidden shadow-[0_14px_34px_rgba(48,37,31,0.12)]">
+          {previewImage}
+        </div>
+      )}
 
       {/* Content Details Panel */}
       <div className="w-full lg:w-[52%] flex flex-col justify-between gap-6">
@@ -93,9 +112,9 @@ export default function ProjectCard({ project, index }) {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2.5 ml-auto">
-            {project.codeLink && (
+            {isCodeEnabled ? (
               <Motion.a
-                href={project.codeLink}
+                href={trimmedCodeLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="View Source Code"
@@ -107,11 +126,23 @@ export default function ProjectCard({ project, index }) {
                 <FaGithub className="w-3.5 h-3.5" />
                 <span>Code</span>
               </Motion.a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Source code link unavailable"
+                aria-label={`${project.projectTitle} source code link disabled`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--color-sand)] bg-[var(--color-sand)]/30 text-[var(--color-espresso)]/40 text-xs font-semibold cursor-not-allowed"
+              >
+                <FaGithub className="w-3.5 h-3.5" />
+                <span>Code</span>
+              </button>
             )}
 
-            {project.siteLink && (
+            {isLiveDemoEnabled ? (
               <Motion.a
-                href={project.siteLink}
+                href={trimmedSiteLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="View Live Demo"
@@ -122,6 +153,17 @@ export default function ProjectCard({ project, index }) {
               >
                 <FaArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
               </Motion.a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Live demo unavailable"
+                aria-label={`${project.projectTitle} live demo disabled`}
+                className="w-10 h-10 rounded-full border border-[var(--color-sand)] bg-[var(--color-sand)]/30 text-[var(--color-espresso)]/35 flex items-center justify-center cursor-not-allowed"
+              >
+                <FaArrowRight className="w-3.5 h-3.5" />
+              </button>
             )}
           </div>
         </div>

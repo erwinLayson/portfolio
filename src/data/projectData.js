@@ -28,6 +28,8 @@ export const Projects = [
     ],
     codeLink: "https://github.com/erwinLayson/gradeSync-client-side",
     siteLink: "https://abang-suizo-integrated-school.vercel.app/",
+    enableCodeLink: true,
+    enableSiteLink: true,
   },
   {
     category: "Academic System",
@@ -46,6 +48,8 @@ export const Projects = [
     ],
     codeLink: "https://github.com/erwinLayson/OSAS-Scholarship-information-System",
     siteLink: "https://osas-frontend.vercel.app/home",
+    enableCodeLink: true,
+    enableSiteLink: true,
   },
   {
     category: "Real-Time Transit",
@@ -64,5 +68,7 @@ export const Projects = [
     ],
     codeLink: "https://github.com/erwinLayson/P2P-bus-tracking-System",
     siteLink: "https://erwinlayson.github.io/P2P-bus-tracking-system-client-side/",
+    enableCodeLink: true,
+    enableSiteLink: false,
   },
 ];
