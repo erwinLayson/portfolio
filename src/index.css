@@ -157,8 +157,176 @@ h1, h2, h3, h4, h5, h6 {
   
   .animate-pulse-glow,
   .animate-float,
-  .animate-marquee-rtl {
-    animation: none;
+  .animate-marquee-rtl,
+  .globe-wireframe,
+  .globe-orbit,
+  .globe-node {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   CSS-Only 3D Network Globe (Warm Luxury Palette)
+   ========================================================================== */
+.globe-stage {
+  perspective: 900px;
+}
+
+.globe-ambient-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(48, 37, 31, 0.14) 0%,
+    rgba(140, 94, 70, 0.08) 42%,
+    transparent 72%
+  );
+  filter: blur(10px);
+}
+
+.globe-sphere {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  transform-style: preserve-3d;
+}
+
+/* Spherical lighting core */
+.globe-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(
+      circle at 30% 26%,
+      rgba(248, 243, 235, 0.95) 0%,
+      rgba(232, 216, 195, 0.72) 28%,
+      rgba(196, 154, 114, 0.34) 64%,
+      rgba(140, 94, 70, 0.24) 86%,
+      rgba(48, 37, 31, 0.2) 100%
+    );
+  box-shadow:
+    inset -16px -20px 38px rgba(48, 37, 31, 0.15),
+    inset 14px 16px 30px rgba(248, 243, 235, 0.8),
+    0 20px 44px rgba(48, 37, 31, 0.09);
+  border: 1px solid rgba(196, 154, 114, 0.32);
+}
+
+/* 3D Rotating Network Cage */
+.globe-wireframe {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  transform-style: preserve-3d;
+  animation: globe-spin 38s linear infinite;
+}
+
+.globe-meridian {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(140, 94, 70, 0.18);
+  transform-style: preserve-3d;
+}
+
+.globe-latitude {
+  position: absolute;
+  left: 50%;
+  border-radius: 9999px;
+  border: 1px solid rgba(196, 154, 114, 0.26);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(90deg);
+}
+
+.globe-arc {
+  position: absolute;
+  inset: 1%;
+  border-radius: 9999px;
+  border: 1px dashed rgba(140, 94, 70, 0.28);
+  transform-style: preserve-3d;
+}
+
+.globe-arc--solid {
+  border-style: solid;
+  border-color: rgba(196, 154, 114, 0.36);
+}
+
+/* Glowing Network Nodes */
+.globe-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #F8F3EB 20%, #C49A72 75%, #8C5E46 100%);
+  box-shadow:
+    0 0 8px rgba(196, 154, 114, 0.7),
+    0 0 16px rgba(248, 243, 235, 0.85);
+  transform: translate(-50%, -50%);
+  animation: globe-node-pulse 4.5s ease-in-out infinite;
+}
+
+.globe-node--sm {
+  width: 5px;
+  height: 5px;
+}
+
+/* Outer Orbital Arcs */
+.globe-orbit {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(196, 154, 114, 0.32);
+  transform-style: preserve-3d;
+}
+
+.globe-orbit--primary {
+  inset: -9%;
+  border-top-color: rgba(140, 94, 70, 0.48);
+  border-right-color: transparent;
+  animation: orbit-drift-a 26s linear infinite;
+}
+
+.globe-orbit--secondary {
+  inset: -15%;
+  border-style: dashed;
+  border-color: rgba(196, 154, 114, 0.26);
+  border-bottom-color: rgba(140, 94, 70, 0.42);
+  animation: orbit-drift-b 34s linear infinite reverse;
+}
+
+@keyframes globe-spin {
+  0% {
+    transform: rotateX(-14deg) rotateZ(8deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(-14deg) rotateZ(8deg) rotateY(360deg);
+  }
+}
+
+@keyframes orbit-drift-a {
+  0% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-drift-b {
+  0% {
+    transform: rotateX(62deg) rotateY(24deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(62deg) rotateY(24deg) rotateZ(360deg);
+  }
+}
+
+@keyframes globe-node-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
   }
 }
 

@@ -142,22 +142,72 @@ export function Home() {
             className="relative flex items-center justify-center shrink-0"
             variants={imageVariants}
           >
-            {/* Subtle warm Soft Sand & Champagne organic backdrop */}
+            {/* CSS-Only 3D Network Globe behind portrait */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-3 top-4 bottom-2 rounded-[48%_52%_45%_55%/56%_56%_44%_44%] bg-gradient-to-b from-[var(--color-sand)]/85 via-[var(--color-champagne)]/25 to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-2 top-8 rounded-[54%_46%_50%_50%/48%_54%_46%_52%] border border-[var(--color-champagne)]/35"
+              className="pointer-events-none absolute -inset-3 sm:-inset-4 z-0"
               style={{
-                maskImage: "linear-gradient(to bottom, black 55%, transparent 95%)",
-                WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 95%)",
+                maskImage: "linear-gradient(to bottom, black 74%, rgba(0, 0, 0, 0.55) 88%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, black 74%, rgba(0, 0, 0, 0.55) 88%, transparent 100%)",
               }}
-            />
+            >
+              <div className="globe-stage relative w-full h-full flex items-center justify-center">
+                {/* Grounding ambient shadow */}
+                <div className="globe-ambient-shadow absolute -bottom-3 left-1/2 -translate-x-1/2 w-[78%] h-10 rounded-full" />
+
+                <div className="globe-sphere">
+                  {/* Spherical radial lighting core */}
+                  <div className="globe-core" />
+
+                  {/* Rotating 3D wireframe meridians, latitudes, arcs & nodes */}
+                  <div className="globe-wireframe">
+                    {/* Longitude meridians */}
+                    <span className="globe-meridian" style={{ transform: "rotateY(0deg)" }} />
+                    <span className="globe-meridian" style={{ transform: "rotateY(36deg)" }}>
+                      <span className="globe-node" style={{ top: "24%", left: "92%", animationDelay: "0.4s" }} />
+                    </span>
+                    <span className="globe-meridian" style={{ transform: "rotateY(72deg)" }}>
+                      <span className="globe-node globe-node--sm" style={{ top: "70%", left: "8%", animationDelay: "1.3s" }} />
+                    </span>
+                    <span className="globe-meridian" style={{ transform: "rotateY(108deg)" }}>
+                      <span className="globe-node" style={{ top: "18%", left: "16%", animationDelay: "2.1s" }} />
+                    </span>
+                    <span className="globe-meridian" style={{ transform: "rotateY(144deg)" }}>
+                      <span className="globe-node globe-node--sm" style={{ top: "62%", left: "95%", animationDelay: "0.9s" }} />
+                    </span>
+
+                    {/* Latitude parallels placed mathematically on the sphere */}
+                    <span className="globe-latitude w-full h-full" style={{ top: "50%" }} />
+                    <span className="globe-latitude w-[86.6%] h-[86.6%]" style={{ top: "25%" }} />
+                    <span className="globe-latitude w-[86.6%] h-[86.6%]" style={{ top: "75%" }} />
+                    <span className="globe-latitude w-[50%] h-[50%]" style={{ top: "6.7%" }} />
+                    <span className="globe-latitude w-[50%] h-[50%]" style={{ top: "93.3%" }} />
+
+                    {/* Curved network connection paths */}
+                    <span className="globe-arc" style={{ transform: "rotateX(58deg) rotateY(22deg)" }}>
+                      <span className="globe-node" style={{ top: "50%", left: "0%", animationDelay: "1.7s" }} />
+                      <span className="globe-node globe-node--sm" style={{ top: "12%", left: "78%", animationDelay: "2.8s" }} />
+                    </span>
+                    <span className="globe-arc globe-arc--solid" style={{ transform: "rotateX(-48deg) rotateY(-34deg)" }}>
+                      <span className="globe-node" style={{ top: "86%", left: "26%", animationDelay: "0.6s" }} />
+                      <span className="globe-node globe-node--sm" style={{ top: "20%", left: "86%", animationDelay: "2.2s" }} />
+                    </span>
+                  </div>
+
+                  {/* Orbital arcs surrounding the globe */}
+                  <span className="globe-orbit globe-orbit--primary">
+                    <span className="globe-node" style={{ top: "50%", left: "0%", animationDelay: "1.1s" }} />
+                  </span>
+                  <span className="globe-orbit globe-orbit--secondary">
+                    <span className="globe-node globe-node--sm" style={{ top: "14%", left: "84%", animationDelay: "2.5s" }} />
+                  </span>
+                </div>
+              </div>
+            </div>
 
             <div
-              className={`relative w-60 sm:w-64 md:w-76 lg:w-[22rem] xl:w-[24rem] aspect-square ${
+              className={`relative z-10 w-60 sm:w-64 md:w-76 lg:w-[22rem] xl:w-[24rem] aspect-square ${
                 prefersReducedMotion ? "" : "animate-float"
               }`}
             >
