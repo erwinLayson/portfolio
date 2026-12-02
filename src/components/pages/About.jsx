@@ -1,17 +1,37 @@
-import { motion as Motion } from "framer-motion";
+import { useState } from "react";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import {
   HiCodeBracket,
   HiServerStack,
   HiCircleStack,
   HiCloud,
+  HiChevronDown,
 } from "react-icons/hi2";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import ContentHeader from "../shared/ContentHeader";
 
 import profile from "../../assets/me.png";
 
+function TechGroupItem({ group }) {
+  const Icon = group.icon;
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center gap-2">
+        <Icon className="w-4 h-4 text-[var(--color-mocha)] shrink-0" />
+        <h3 className="text-sm font-semibold tracking-wide text-[var(--color-espresso)] font-['Space_Grotesk']">
+          {group.title}
+        </h3>
+      </div>
+      <p className="text-sm text-[var(--color-espresso)]/75 leading-relaxed pl-6">
+        {group.items}
+      </p>
+    </div>
+  );
+}
+
 export function AboutMeContent() {
   const prefersReducedMotion = useReducedMotion();
+  const [isTechOpen, setIsTechOpen] = useState(false);
 
   const paragraphs = [
     <>
@@ -95,30 +115,60 @@ export function AboutMeContent() {
           />
         </Motion.div>
 
-        {/* Understated Technology Summary */}
+        {/* Mobile Dropdown Technology Summary (< md) */}
+        <div className="w-full md:hidden pt-3 border-t border-[var(--color-sand)]">
+          <button
+            type="button"
+            onClick={() => setIsTechOpen((prev) => !prev)}
+            aria-expanded={isTechOpen}
+            aria-controls="mobile-tech-dropdown"
+            className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--color-sand)]/45 hover:bg-[var(--color-sand)]/70 text-[var(--color-espresso)] transition-colors duration-200 cursor-pointer"
+          >
+            <span className="flex items-center gap-2.5 text-sm font-semibold font-['Space_Grotesk'] tracking-wide">
+              <HiCodeBracket className="w-4 h-4 text-[var(--color-mocha)] shrink-0" />
+              <span>Technical Stack</span>
+            </span>
+            <HiChevronDown
+              className={`w-4 h-4 text-[var(--color-mocha)] transition-transform duration-300 ${
+                isTechOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          <AnimatePresence initial={false}>
+            {isTechOpen && (
+              <Motion.div
+                id="mobile-tech-dropdown"
+                className="overflow-hidden"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, height: "auto" }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0.15 : 0.28,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <div className="pt-4 pb-2 px-1 grid grid-cols-1 gap-4">
+                  {techGroups.map((group) => (
+                    <TechGroupItem key={group.title} group={group} />
+                  ))}
+                </div>
+              </Motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Tablet & Desktop Technology Summary (>= md) */}
         <Motion.div
-          className="w-full pt-4 border-t border-[var(--color-sand)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-5"
+          className="hidden md:grid w-full pt-4 border-t border-[var(--color-sand)] sm:grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-5"
           initial={prefersReducedMotion ? {} : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.15 }}
         >
-          {techGroups.map((group) => {
-            const Icon = group.icon;
-            return (
-              <div key={group.title} className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  <Icon className="w-4 h-4 text-[var(--color-mocha)] shrink-0" />
-                  <h3 className="text-sm font-semibold tracking-wide text-[var(--color-espresso)] font-['Space_Grotesk']">
-                    {group.title}
-                  </h3>
-                </div>
-                <p className="text-sm text-[var(--color-espresso)]/75 leading-relaxed pl-6">
-                  {group.items}
-                </p>
-              </div>
-            );
-          })}
+          {techGroups.map((group) => (
+            <TechGroupItem key={group.title} group={group} />
+          ))}
         </Motion.div>
       </div>
 
