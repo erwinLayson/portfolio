@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import Particles from '@tsparticles/react';
 import { loadSlim } from '@tsparticles/slim';
 
@@ -49,13 +49,14 @@ export function Home() {
   };
 
   const imageVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
+    hidden: { opacity: 0, y: 18, scale: 0.97 },
     visible: {
       opacity: 1,
+      y: 0,
       scale: 1,
       transition: {
         duration: 0.8,
-        ease: [0.25, 0.46, 0.45, 0.94],
+        ease: [0.22, 1, 0.36, 1],
       },
     },
   };
@@ -78,100 +79,126 @@ export function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--primary)] z-[1]" />
 
         {/* Hero Content */}
-        <motion.div
-          className="relative z-[2] flex flex-col-reverse md:flex-row items-center justify-center gap-10 md:gap-20 px-6 w-full max-w-6xl"
+        <Motion.div
+          className="relative z-[2] flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-14 lg:gap-20 px-6 w-full max-w-6xl"
           variants={containerVariants}
-          initial="hidden"
+          initial={prefersReducedMotion ? "visible" : "hidden"}
           animate="visible"
         >
           {/* Text Content */}
-          <motion.div
+          <Motion.div
             className="flex flex-col gap-6 justify-center items-center md:items-start text-center md:text-left max-w-xl"
             variants={containerVariants}
           >
-            <motion.span
+            <Motion.span
               className="text-[var(--color-mocha)] font-semibold tracking-wider uppercase text-sm"
               variants={itemVariants}
             >
               Welcome to my portfolio
-            </motion.span>
+            </Motion.span>
 
-            <motion.h1
+            <Motion.h1
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--color-espresso)] font-['Space_Grotesk'] leading-tight"
               variants={itemVariants}
             >
               Hi, I'm{' '}
               <span className="gradient-text">Erwin B. Layson</span>
-            </motion.h1>
+            </Motion.h1>
 
-            <motion.p
+            <Motion.p
               className="text-lg sm:text-xl text-[var(--color-espresso)]/85 leading-relaxed"
               variants={itemVariants}
             >
               Full-Stack Web Developer passionate about creating{' '}
               <span className="text-[var(--color-mocha)] font-medium">responsive</span> and{' '}
               <span className="text-[var(--color-mocha)] font-medium">secure</span> web applications.
-            </motion.p>
+            </Motion.p>
 
-            <motion.div
+            <Motion.div
               className="flex gap-4 mt-4"
               variants={itemVariants}
             >
-              <motion.a
+              <Motion.a
                 href="#projects"
                 className="px-6 py-3 bg-[var(--color-mocha)] hover:bg-[var(--color-espresso)] text-white font-semibold rounded-lg shadow-sm transition-all duration-300"
-                whileHover={{ scale: 1.02, y: -1, boxShadow: "0 8px 20px rgba(48, 37, 31, 0.18)" }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={prefersReducedMotion ? {} : { scale: 1.02, y: -1, boxShadow: "0 8px 20px rgba(48, 37, 31, 0.18)" }}
+                whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
               >
                 View Projects
-              </motion.a>
-              <motion.a
+              </Motion.a>
+              <Motion.a
                 href="#contacts"
                 className="px-6 py-3 border border-[var(--color-champagne)] bg-[var(--color-sand)]/30 text-[var(--color-espresso)] hover:bg-[var(--color-sand)] hover:border-[var(--color-mocha)] font-semibold rounded-lg transition-all duration-300"
-                whileHover={{ scale: 1.02, y: -1 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={prefersReducedMotion ? {} : { scale: 1.02, y: -1 }}
+                whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
               >
                 Contact Me
-              </motion.a>
-            </motion.div>
-          </motion.div>
+              </Motion.a>
+            </Motion.div>
+          </Motion.div>
 
-          {/* Profile Image */}
-          <motion.div
-            className="relative"
+          {/* Editorial Profile Portrait */}
+          <Motion.div
+            className="relative flex items-center justify-center shrink-0"
             variants={imageVariants}
           >
-            <div className="absolute inset-0 bg-[var(--color-champagne)]/20 rounded-full blur-3xl scale-105" />
-            <div className="relative w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 animate-float">
+            {/* Subtle warm Soft Sand & Champagne organic backdrop */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-3 top-4 bottom-2 rounded-[48%_52%_45%_55%/56%_56%_44%_44%] bg-gradient-to-b from-[var(--color-sand)]/85 via-[var(--color-champagne)]/25 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-2 top-8 rounded-[54%_46%_50%_50%/48%_54%_46%_52%] border border-[var(--color-champagne)]/35"
+              style={{
+                maskImage: "linear-gradient(to bottom, black 55%, transparent 95%)",
+                WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 95%)",
+              }}
+            />
+
+            <div
+              className={`relative w-60 sm:w-64 md:w-76 lg:w-[22rem] xl:w-[24rem] aspect-square ${
+                prefersReducedMotion ? "" : "animate-float"
+              }`}
+            >
               <img
                 src={profile}
                 alt="Erwin B. Layson"
-                className="w-full h-full object-cover drop-shadow-[0_14px_28px_rgba(48,37,31,0.14)]"
+                width={1254}
+                height={1254}
                 loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="w-full h-full object-cover object-top drop-shadow-[0_18px_30px_rgba(48,37,31,0.14)]"
+                style={{
+                  maskImage:
+                    "linear-gradient(to bottom, black 72%, rgba(0, 0, 0, 0.78) 85%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, black 72%, rgba(0, 0, 0, 0.78) 85%, transparent 100%)",
+                }}
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--color-ivory)] from-10% via-[var(--color-ivory)]/65 via-45% to-transparent" />
             </div>
-          </motion.div>
-        </motion.div>
+          </Motion.div>
+        </Motion.div>
 
         {/* Skill Summary Marquee inside Hero */}
         <SkillSummary />
 
         {/* Scroll indicator */}
-        <motion.div
+        <Motion.div
           className="absolute bottom-6 left-1/2 -translate-x-1/2 z-[2]"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.8 }}
         >
-          <motion.div
+          <Motion.div
             className="w-6 h-10 border-2 border-[var(--color-champagne)] hover:border-[var(--color-mocha)] transition-colors duration-300 rounded-full flex justify-center p-2"
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
           >
             <div className="w-1 h-2 bg-[var(--color-mocha)] rounded-full" />
-          </motion.div>
-        </motion.div>
+          </Motion.div>
+        </Motion.div>
       </div>
 
       {/* About Section */}
