@@ -78,7 +78,7 @@ export function AboutMeContent() {
         />
 
         <Motion.div
-          className="w-full max-w-[280px] sm:max-w-[300px] lg:max-w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[var(--color-sand)]/40 shadow-[0_14px_34px_rgba(48,37,31,0.1)]"
+          className="w-full max-w-[280px] sm:max-w-[300px] lg:max-w-full aspect-[3/4] overflow-hidden bg-[var(--color-sand)]/40 shadow-[0_14px_34px_rgba(48,37,31,0.1)]"
           initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
