@@ -11,7 +11,7 @@ function LanguageItem({ language, index }) {
 
   return (
     <motion.li
-      className="flex gap-4 items-center p-3 rounded-xl hover:bg-green-500/10 transition-all duration-300 cursor-default group"
+      className="flex gap-4 items-center p-3 rounded-xl hover:bg-[var(--color-champagne)]/10 transition-all duration-300 cursor-default group"
       initial={prefersReducedMotion ? {} : { opacity: 0, x: -30 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
@@ -19,7 +19,7 @@ function LanguageItem({ language, index }) {
       whileHover={prefersReducedMotion ? {} : { x: 10, scale: 1.02 }}
     >
       <motion.div
-        className="p-3 rounded-lg bg-black/30 group-hover:bg-black/50 transition-colors"
+        className="p-3 rounded-lg bg-[var(--color-ivory)]/80 group-hover:bg-[var(--color-ivory)] transition-colors"
         whileHover={prefersReducedMotion ? {} : { rotate: 360 }}
         transition={{ duration: 0.5 }}
       >
@@ -78,26 +78,26 @@ export function Languages() {
           </h3>
           
           <motion.div
-            className="flex items-center gap-5 p-6 rounded-xl bg-gradient-to-r from-yellow-500/10 to-transparent border border-yellow-500/20"
-            whileHover={prefersReducedMotion ? {} : { scale: 1.03, borderColor: "rgba(247, 223, 30, 0.5)" }}
+            className="flex items-center gap-5 p-6 rounded-xl bg-gradient-to-r from-[var(--color-champagne)]/25 to-[var(--color-ivory)]/60 border border-[var(--color-champagne)]/40"
+            whileHover={prefersReducedMotion ? {} : { scale: 1.03, borderColor: "rgba(140, 94, 70, 0.6)" }}
             transition={{ duration: 0.3 }}
           >
             <motion.div
-              className="p-4 rounded-xl bg-yellow-500/20"
+              className="p-4 rounded-xl bg-[var(--color-ivory)]/90 border border-[var(--color-champagne)]/30"
               animate={prefersReducedMotion ? {} : { rotate: [0, 5, -5, 0] }}
               transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
             >
-              <SiJavascript className="w-10 h-10 text-yellow-400" />
+              <SiJavascript className="w-10 h-10 text-amber-700" />
             </motion.div>
             <div>
-              <span className="text-2xl md:text-3xl font-bold text-yellow-400">
+              <span className="text-2xl md:text-3xl font-bold text-[var(--color-espresso)]">
                 JavaScript
               </span>
-              <p className="text-gray-400 text-sm mt-1">Primary Language</p>
+              <p className="text-[var(--color-mocha)] font-medium text-sm mt-1">Primary Language</p>
             </div>
           </motion.div>
 
-          <p className="text-gray-400 text-sm leading-relaxed">
+          <p className="text-[var(--color-espresso)]/80 text-sm leading-relaxed">
             JavaScript powers both my frontend and backend development, enabling me to build full-stack applications with a unified language ecosystem.
           </p>
             </>

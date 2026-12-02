@@ -13,7 +13,7 @@ import { AnimatedSection } from "../components/shared/AnimatedSection";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { getParticlesConfig } from "../config/particlesConfig";
-import profile from "../../public/profile.jpg";
+import profile from "../assets/me.png";
 
 export function Home() {
   const isMobile = useIsMobile();
@@ -74,7 +74,7 @@ export function Home() {
             options={particlesConfig}
           />
         )}
-        
+
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--primary)] z-[1]" />
 
@@ -91,14 +91,14 @@ export function Home() {
             variants={containerVariants}
           >
             <motion.span
-              className="text-green-400 font-medium tracking-wider uppercase text-sm"
+              className="text-[var(--color-mocha)] font-semibold tracking-wider uppercase text-sm"
               variants={itemVariants}
             >
               Welcome to my portfolio
             </motion.span>
 
             <motion.h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white font-['Space_Grotesk'] leading-tight"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--color-espresso)] font-['Space_Grotesk'] leading-tight"
               variants={itemVariants}
             >
               Hi, I'm{' '}
@@ -106,12 +106,12 @@ export function Home() {
             </motion.h1>
 
             <motion.p
-              className="text-lg sm:text-xl text-gray-300 leading-relaxed"
+              className="text-lg sm:text-xl text-[var(--color-espresso)]/85 leading-relaxed"
               variants={itemVariants}
             >
-              Aspiring Full-Stack Web Developer passionate about creating{' '}
-              <span className="text-green-400">responsive</span> and{' '}
-              <span className="text-green-400">secure</span> web applications.
+              Full-Stack Web Developer passionate about creating{' '}
+              <span className="text-[var(--color-mocha)] font-medium">responsive</span> and{' '}
+              <span className="text-[var(--color-mocha)] font-medium">secure</span> web applications.
             </motion.p>
 
             <motion.div
@@ -120,17 +120,17 @@ export function Home() {
             >
               <motion.a
                 href="#projects"
-                className="px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg transition-all duration-300"
-                whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(13, 202, 13, 0.5)" }}
-                whileTap={{ scale: 0.95 }}
+                className="px-6 py-3 bg-[var(--color-mocha)] hover:bg-[var(--color-espresso)] text-white font-semibold rounded-lg shadow-sm transition-all duration-300"
+                whileHover={{ scale: 1.02, y: -1, boxShadow: "0 8px 20px rgba(48, 37, 31, 0.18)" }}
+                whileTap={{ scale: 0.98 }}
               >
                 View Projects
               </motion.a>
               <motion.a
                 href="#contacts"
-                className="px-6 py-3 border border-green-500 text-green-400 hover:bg-green-500/10 font-semibold rounded-lg transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="px-6 py-3 border border-[var(--color-champagne)] bg-[var(--color-sand)]/30 text-[var(--color-espresso)] hover:bg-[var(--color-sand)] hover:border-[var(--color-mocha)] font-semibold rounded-lg transition-all duration-300"
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
               >
                 Contact Me
               </motion.a>
@@ -142,14 +142,15 @@ export function Home() {
             className="relative"
             variants={imageVariants}
           >
-            <div className="absolute inset-0 bg-green-500/20 rounded-full blur-3xl scale-110" />
-            <div className="relative w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full animate-pulse-glow animate-float">
+            <div className="absolute inset-0 bg-[var(--color-champagne)]/20 rounded-full blur-3xl scale-105" />
+            <div className="relative w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 animate-float">
               <img
                 src={profile}
                 alt="Erwin B. Layson"
-                className="w-full h-full rounded-full object-cover border-2 border-green-500/30"
+                className="w-full h-full object-cover drop-shadow-[0_14px_28px_rgba(48,37,31,0.14)]"
                 loading="eager"
               />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--color-ivory)] from-10% via-[var(--color-ivory)]/65 via-45% to-transparent" />
             </div>
           </motion.div>
         </motion.div>
@@ -162,11 +163,11 @@ export function Home() {
           transition={{ delay: 1.5, duration: 0.8 }}
         >
           <motion.div
-            className="w-6 h-10 border-2 border-green-500/50 rounded-full flex justify-center p-2"
+            className="w-6 h-10 border-2 border-[var(--color-champagne)] hover:border-[var(--color-mocha)] transition-colors duration-300 rounded-full flex justify-center p-2"
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
           >
-            <div className="w-1 h-2 bg-green-500 rounded-full" />
+            <div className="w-1 h-2 bg-[var(--color-mocha)] rounded-full" />
           </motion.div>
         </motion.div>
       </div>

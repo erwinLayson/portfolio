@@ -31,7 +31,7 @@ export function AboutMeContent() {
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        <div className="flex flex-col gap-5 text-gray-300 leading-relaxed">
+        <div className="flex flex-col gap-5 text-[var(--color-espresso)]/85 leading-relaxed">
           {paragraphs.map((paragraph, index) => (
             <motion.p
               key={index}

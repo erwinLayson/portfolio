@@ -6,7 +6,7 @@ export default function TimeLineCard({ items, TimelineItem, startIndex = 0 }) {
   return (
     <>
       <motion.h3 
-        className="text-2xl font-bold text-green-400 text-center mb-10"
+        className="text-2xl font-bold text-[var(--color-mocha)] text-center mb-10"
         initial={prefersReducedMotion ? {} : { opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}

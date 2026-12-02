@@ -1,4 +1,4 @@
-import {osas, lostAndFound, p2pBus } from "../assets/index";
+import { osas, gradeSync, p2pBus } from "../assets/index";
 
 export const Projects = [
   {
@@ -6,15 +6,15 @@ export const Projects = [
     image: osas,
     description: "I developed a full-stack Scholarship Application and Management System where students can apply online, and administrators can review applications, manage requirements, and track student status and GWA. The system was built using React, Node.js, Express.js, RESTful APIs, JWT authentication, and MySQL (via XAMPP). This project was created for academic purposes and is intended for use by the SKSU OSAS organization.",
     codeLink: "https://github.com/erwinLayson/OSAS-Scholarship-information-System",
-    siteLink: "https://erwinlayson.github.io/Scholarship-Application-and-Management-System/#/home"
+    siteLink: "https://osas-frontend.vercel.app/home"
   },
-  
+
   {
-    projectTitle: "SKSU Lost and found Platform",
-    image: lostAndFound,
-    description: `I developed a frontend-only Lost and Found Management System designed for school requirements. The platform allows users to post, view, and manage lost or found items through an interactive web interface. The system was built using HTML, CSS, and JavaScript only, with LocalStorage used to store and retrieve item data locally within the browser. This project does not use a backend server, database, or authentication system, and all data is stored temporarily on the user’s device. The system was created strictly for academic purposes, to demonstrate core web development concepts such as DOM manipulation, client-side data handling, and responsive UI design. It is not intended for real-world or production use.`,
-    codeLink: "https://github.com/erwinLayson/lostAndFoundPlatform",
-    siteLink: "https://erwinlayson.github.io/lostAndFoundPlatform/"
+    projectTitle: "GradeSync - School Grade Management System",
+    image: gradeSync,
+    description: `Developed GradeSync for Abang-Suizo Integrated School to streamline academic grade recording, management, and tracking. Built with a modern web interface to help teachers and school staff efficiently manage student grades and academic records in a centralized, user-friendly platform.`,
+    codeLink: "https://github.com/erwinLayson/gradeSync-client-side",
+    siteLink: "https://abang-suizo-integrated-school.vercel.app/"
   },
   {
     projectTitle: "P2P Bus tracking System",

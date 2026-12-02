@@ -39,9 +39,9 @@ export function Navbar() {
           smooth="easeInOutQuart"
           offset={-80}
           spy={true}
-          activeClass="text-green-400 bg-green-500/10"
+          activeClass="text-white bg-[var(--color-mocha)]"
           onClick={() => setNavIsopen(false)}
-          className="cursor-pointer px-4 py-2 rounded-lg text-gray-300 hover:text-green-400 hover:bg-green-500/10 transition-all duration-300 block text-center"
+          className="cursor-pointer px-4 py-2 rounded-lg text-[var(--color-espresso)] hover:text-[var(--color-mocha)] hover:bg-[var(--color-sand)]/70 transition-all duration-300 block text-center font-medium"
         >
           {Label}
         </Link>
@@ -77,7 +77,7 @@ export function Navbar() {
       <motion.header
         className={`flex justify-between items-center px-6 z-50 py-4 fixed top-0 w-full transition-all duration-500 ${
           isScrolled
-            ? "bg-[var(--primary)]/80 backdrop-blur-xl border-b border-[var(--glass-border)] shadow-lg shadow-green-500/10"
+            ? "bg-[var(--color-ivory)]/90 backdrop-blur-xl border-b border-[var(--glass-border)] shadow-sm shadow-[var(--color-espresso)]/10"
             : "bg-transparent"
         }`}
         initial={{ y: -100 }}
@@ -98,9 +98,9 @@ export function Navbar() {
           whileTap={{ scale: 0.9 }}
         >
           {navIsOpen ? (
-            <XMarkIcon className="h-6 w-6 text-green-400" />
+            <XMarkIcon className="h-6 w-6 text-[var(--color-espresso)]" />
           ) : (
-            <Bars3Icon className="h-6 w-6 text-green-400" />
+            <Bars3Icon className="h-6 w-6 text-[var(--color-espresso)]" />
           )}
         </motion.button>
 

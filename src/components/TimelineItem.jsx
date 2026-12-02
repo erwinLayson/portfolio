@@ -27,17 +27,17 @@ export default function TimelineItem({ item, index, isLeft }) {
     <div className={`flex items-center gap-4 w-full ${isLeft ? 'md:flex-row-reverse md:text-right' : ''}`}>
       <div className="glass-card p-6 flex-1 group hover:scale-[1.02] transition-all duration-300">
         <div className={`flex items-center gap-3 mb-3 ${isLeft ? 'md:flex-row-reverse' : ''}`}>
-          <div className="p-2 rounded-lg bg-green-500/20 text-green-400">
+          <div className="p-2 rounded-lg bg-[var(--color-champagne)]/25 text-[var(--color-mocha)]">
             <Icon className="w-5 h-5" />
           </div>
-          <span className="text-sm text-green-400 font-medium">{item.date}</span>
+          <span className="text-sm text-[var(--color-mocha)] font-semibold">{item.date}</span>
         </div>
         
-        <h3 className="text-xl font-bold text-white mb-1 font-['Space_Grotesk']">
+        <h3 className="text-xl font-bold text-[var(--color-espresso)] mb-1 font-['Space_Grotesk']">
           {item.title}
         </h3>
-        <p className="text-green-400/80 font-medium mb-3">{item.company}</p>
-        <p className="text-gray-300 text-sm leading-relaxed">{item.description}</p>
+        <p className="text-[var(--color-mocha)] font-medium mb-3">{item.company}</p>
+        <p className="text-[var(--color-espresso)]/80 text-sm leading-relaxed">{item.description}</p>
       </div>
     </div>
   );
@@ -49,7 +49,7 @@ export default function TimelineItem({ item, index, isLeft }) {
           {content}
         </div>
         {/* Timeline dot */}
-        <div className="hidden md:block absolute left-1/2 top-6 w-4 h-4 bg-green-500 rounded-full -translate-x-1/2 shadow-lg shadow-green-500/50" />
+        <div className="hidden md:block absolute left-1/2 top-6 w-4 h-4 bg-[var(--color-champagne)] rounded-full -translate-x-1/2 shadow-lg shadow-[var(--color-champagne)]/50" />
       </div>
     );
   }
@@ -67,7 +67,7 @@ export default function TimelineItem({ item, index, isLeft }) {
       </div>
       {/* Timeline dot */}
       <motion.div 
-        className="hidden md:block absolute left-1/2 top-6 w-4 h-4 bg-green-500 rounded-full -translate-x-1/2 shadow-lg shadow-green-500/50"
+        className="hidden md:block absolute left-1/2 top-6 w-4 h-4 bg-[var(--color-champagne)] rounded-full -translate-x-1/2 shadow-lg shadow-[var(--color-champagne)]/50"
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}

@@ -8,7 +8,7 @@ export default function SkillItem({ skill, index }) {
 
   return (
     <motion.li
-      className="flex gap-3 items-center p-2 rounded-lg hover:bg-green-500/10 transition-colors cursor-default"
+      className="flex gap-3 items-center p-2 rounded-lg hover:bg-[var(--color-champagne)]/10 transition-colors cursor-default"
       initial={prefersReducedMotion ? {} : { opacity: 0, x: -20 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}

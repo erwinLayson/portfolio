@@ -31,7 +31,7 @@ export function Timeline() {
       <div className="relative max-w-5xl mx-auto">
         {/* Vertical line */}
         <motion.div 
-          className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-green-500 via-green-500/50 to-transparent -translate-x-1/2 origin-top"
+          className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[var(--color-champagne)] via-[var(--color-champagne)]/50 to-transparent -translate-x-1/2 origin-top"
           variants={lineVariants}
           initial="hidden"
           whileInView="visible"

@@ -31,13 +31,13 @@ export const getParticlesConfig = (isMobile = false) => ({
   },
   particles: {
     color: {
-      value: "#0dca0d",
+      value: "#C49A72",
     },
     links: {
-      color: "#0dca0d",
+      color: "#C49A72",
       distance: 150,
       enable: true,
-      opacity: 0.3,
+      opacity: 0.22,
       width: 1,
     },
     move: {
@@ -58,7 +58,7 @@ export const getParticlesConfig = (isMobile = false) => ({
       value: isMobile ? 20 : 50,
     },
     opacity: {
-      value: 0.5,
+      value: 0.35,
     },
     shape: {
       type: "circle",

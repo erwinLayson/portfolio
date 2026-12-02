@@ -24,13 +24,13 @@ function SocialCard({ social, index }) {
         <Icon className="w-6 h-6 text-white" />
       </div>
       <div className="flex-1">
-        <p className="font-semibold text-lg text-white group-hover:text-green-400 transition-colors">
+        <p className="font-semibold text-lg text-[var(--color-espresso)] group-hover:text-[var(--color-mocha)] transition-colors">
           {social.name}
         </p>
-        <p className="text-sm text-gray-400">Click to connect</p>
+        <p className="text-sm text-[var(--color-espresso)]/70">Click to connect</p>
       </div>
       <motion.span
-        className="text-green-400 opacity-0 group-hover:opacity-100 transition-opacity"
+        className="text-[var(--color-mocha)] opacity-0 group-hover:opacity-100 transition-opacity"
         initial={{ x: -10 }}
         whileHover={{ x: 0 }}
       >
@@ -69,33 +69,33 @@ export function Contacts() {
               <h3 className="text-2xl font-bold mb-6 font-['Space_Grotesk']">Send a Message</h3>
               <form className="flex flex-col gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="senderEmail" className="text-gray-300 font-medium">
+                  <label htmlFor="senderEmail" className="text-[var(--color-espresso)] font-medium">
                     Your Email
                   </label>
                   <input
                     type="email"
                     id="senderEmail"
                     placeholder="you@example.com"
-                    className="bg-black/30 text-white rounded-xl p-4 border border-[var(--glass-border)] focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all duration-300 placeholder:text-gray-500"
+                    className="bg-[var(--color-ivory)] text-[var(--color-espresso)] rounded-xl p-4 border border-[var(--glass-border)] focus:border-[var(--color-mocha)] focus:outline-none focus:ring-2 focus:ring-[var(--color-mocha)]/20 transition-all duration-300 placeholder:text-[var(--color-espresso)]/45"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="senderComment" className="text-gray-300 font-medium">
+                  <label htmlFor="senderComment" className="text-[var(--color-espresso)] font-medium">
                     Your Message
                   </label>
                   <textarea
                     id="senderComment"
                     rows={5}
                     placeholder="Hello! I'd like to discuss..."
-                    className="bg-black/30 text-white rounded-xl p-4 border border-[var(--glass-border)] focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all duration-300 resize-none placeholder:text-gray-500"
+                    className="bg-[var(--color-ivory)] text-[var(--color-espresso)] rounded-xl p-4 border border-[var(--glass-border)] focus:border-[var(--color-mocha)] focus:outline-none focus:ring-2 focus:ring-[var(--color-mocha)]/20 transition-all duration-300 resize-none placeholder:text-[var(--color-espresso)]/45"
                   />
                 </div>
 
                 <motion.button
                   type="submit"
-                  className="px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-all duration-300 cursor-pointer"
-                  whileHover={prefersReducedMotion ? {} : { scale: 1.02, boxShadow: "0 0 30px rgba(13, 202, 13, 0.4)" }}
+                  className="px-8 py-4 bg-[var(--color-mocha)] hover:bg-[var(--color-espresso)] text-white font-bold rounded-xl transition-all duration-300 cursor-pointer"
+                  whileHover={prefersReducedMotion ? {} : { scale: 1.02, boxShadow: "0 8px 25px rgba(140, 94, 70, 0.35)" }}
                   whileTap={{ scale: 0.98 }}
                 >
                   Send Message
@@ -111,8 +111,8 @@ export function Contacts() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h3 className="text-2xl font-bold font-['Space_Grotesk']">Connect With Me</h3>
-              <p className="text-gray-400">
+              <h3 className="text-2xl font-bold font-['Space_Grotesk'] text-[var(--color-espresso)]">Connect With Me</h3>
+              <p className="text-[var(--color-espresso)]/80">
                 Feel free to reach out through any of these platforms. I'm always open to discussing new projects and opportunities.
               </p>
               
