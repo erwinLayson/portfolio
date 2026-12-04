@@ -7,6 +7,7 @@ import { AboutMeContent } from "../components/pages/About";
 import { SkillSummary } from "../components/SkillsSummary";
 import { Timeline } from "../components/pages/Timeline";
 import { Project } from "../components/pages/Projects";
+import { Gallery } from "../components/pages/Gallery";
 import { GithubActivity } from "../components/pages/GithubActivity";
 import { Contacts } from "../components/pages/Contacts";
 import { NetworkGlobe } from "../components/NetworkGlobe";
@@ -198,6 +199,11 @@ export function Home() {
         <div className="max-w-6xl mx-auto">
           <Project />
         </div>
+      </div>
+
+      {/* Gallery Section */}
+      <div id="gallery" className="w-full bg-[var(--primary)] text-[var(--tertiary)]">
+        <Gallery />
       </div>
 
       {/* GitHub Activity Section */}

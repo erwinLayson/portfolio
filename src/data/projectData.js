@@ -1,4 +1,4 @@
-import { osas, gradeSync, p2pBus } from "../assets/index";
+import { gradesync, osas, p2pBus } from "../assets/projectsIamges"
 import {
   SiReact,
   SiNodedotjs,
@@ -18,7 +18,7 @@ export const Projects = [
     categoryIcon: FaSchool,
     projectTitle: "GradeSync",
     subtitle: "Streamlining Grading and Report Management for Schools",
-    image: gradeSync,
+    image: gradesync,
     description:
       "A modern web application designed for Abang-Suizo Integrated School to manage student grades, academic records, and class reports efficiently in one centralized platform.",
     techStack: [
