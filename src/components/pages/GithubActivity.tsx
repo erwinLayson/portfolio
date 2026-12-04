@@ -13,9 +13,13 @@ import {
   formatContributionDate,
   formatLastUpdated,
   getMonthLabels,
+  normalizeLiveGithubContributions,
 } from "../../utils/githubStats";
 
-const GITHUB_PROFILE_URL = "https://github.com/erwinLayson";
+const GITHUB_USERNAME = "erwinLayson";
+const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
+const LIVE_CONTRIBUTIONS_API_URL = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`;
+const LIVE_FETCH_TIMEOUT_MS = 6000;
 
 const LEGEND_LEVELS: { level: ContributionLevel; label: string }[] = [
   { level: "NONE", label: "No contributions" },
@@ -48,21 +52,63 @@ export function GithubActivity() {
 
   useEffect(() => {
     let isMounted = true;
+    const unmountController = new AbortController();
+
+    async function fetchLiveContributions(): Promise<GithubContributionsData | null> {
+      const requestController = new AbortController();
+      const timeoutId = window.setTimeout(
+        () => requestController.abort(),
+        LIVE_FETCH_TIMEOUT_MS
+      );
+      const handleParentAbort = () => requestController.abort();
+      unmountController.signal.addEventListener("abort", handleParentAbort, {
+        once: true,
+      });
+
+      try {
+        const response = await fetch(LIVE_CONTRIBUTIONS_API_URL, {
+          cache: "no-store",
+          signal: requestController.signal,
+        });
+        if (!response.ok) return null;
+
+        const rawPayload: unknown = await response.json();
+        return normalizeLiveGithubContributions(GITHUB_USERNAME, rawPayload);
+      } catch {
+        return null;
+      } finally {
+        window.clearTimeout(timeoutId);
+        unmountController.signal.removeEventListener("abort", handleParentAbort);
+      }
+    }
+
+    async function fetchFallbackSnapshot(): Promise<GithubContributionsData> {
+      const response = await fetch(
+        `${import.meta.env.BASE_URL}data/github-contributions.json`,
+        {
+          cache: "no-store",
+          signal: unmountController.signal,
+        }
+      );
+      if (!response.ok) {
+        throw new Error(`Unable to load contribution data (HTTP ${response.status}).`);
+      }
+      const parsed = (await response.json()) as GithubContributionsData;
+      return { ...parsed, source: "fallback" };
+    }
 
     async function loadContributions() {
       try {
-        const response = await fetch(
-          `${import.meta.env.BASE_URL}data/github-contributions.json`
-        );
-        if (!response.ok) {
-          throw new Error(`Unable to load contribution data (HTTP ${response.status}).`);
-        }
-        const parsed = (await response.json()) as GithubContributionsData;
+        const liveData = await fetchLiveContributions();
+        if (unmountController.signal.aborted) return;
+
+        const resolvedData = liveData ?? (await fetchFallbackSnapshot());
         if (isMounted) {
-          setData(parsed);
+          setData(resolvedData);
           setErrorMessage(null);
         }
       } catch (err) {
+        if (unmountController.signal.aborted) return;
         if (isMounted) {
           setErrorMessage(
             err instanceof Error
@@ -71,7 +117,7 @@ export function GithubActivity() {
           );
         }
       } finally {
-        if (isMounted) {
+        if (isMounted && !unmountController.signal.aborted) {
           setIsLoading(false);
         }
       }
@@ -80,6 +126,7 @@ export function GithubActivity() {
     loadContributions();
     return () => {
       isMounted = false;
+      unmountController.abort();
     };
   }, []);
 
@@ -174,12 +221,12 @@ export function GithubActivity() {
               <p className="text-base font-semibold text-[var(--color-espresso)]">
                 {errorMessage
                   ? "Contribution calendar is temporarily unavailable"
-                  : "Awaiting daily GitHub contribution sync"}
+                  : "No GitHub contribution data found"}
               </p>
               <p className="text-sm text-[var(--color-espresso)]/75 leading-relaxed">
                 {errorMessage
-                  ? "The contribution data file could not be loaded right now. You can inspect live activity directly on GitHub."
-                  : "Real contribution metrics are synced automatically via GitHub Actions. Run the Update GitHub Contributions workflow or visit GitHub directly."}
+                  ? "Live GitHub contribution data could not be loaded right now. You can inspect activity directly on GitHub."
+                  : "GitHub contribution metrics are currently unavailable. Visit GitHub directly to view live activity."}
               </p>
             </div>
             <a
@@ -277,12 +324,21 @@ export function GithubActivity() {
                           const verticalPosClass =
                             dayIdx <= 1 ? "top-full mt-2" : "bottom-full mb-2";
 
+                          const rowStartStyle =
+                            dayIdx === 0 && weekIdx === 0 && week.contributionDays.length < 7
+                              ? {
+                                  gridRowStart:
+                                    new Date(`${day.date}T00:00:00Z`).getUTCDay() + 1,
+                                }
+                              : undefined;
+
                           return (
                             <button
                               key={day.date}
                               type="button"
                               aria-label={label}
                               title={label}
+                              style={rowStartStyle}
                               onMouseEnter={() => setActiveDay(day)}
                               onFocus={() => setActiveDay(day)}
                               onClick={() => setActiveDay(day)}
@@ -312,9 +368,11 @@ export function GithubActivity() {
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1 text-xs text-[var(--color-espresso)]/70">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span>
-                  {data.lastUpdated
-                    ? `Last updated: ${formatLastUpdated(data.lastUpdated)}`
-                    : "Synced daily via GitHub Actions"}
+                  {data.source === "live" && data.lastUpdated
+                    ? `Live from GitHub • ${formatLastUpdated(data.lastUpdated, true)}`
+                    : data.lastUpdated
+                      ? `Last updated: ${formatLastUpdated(data.lastUpdated)}`
+                      : "Synced from GitHub"}
                 </span>
                 {activeDay && (
                   <span className="text-[var(--color-mocha)] font-medium" aria-live="polite">

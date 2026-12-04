@@ -18,12 +18,24 @@ export interface ContributionWeek {
 export interface GithubContributionsData {
   username: string;
   lastUpdated: string | null;
+  source?: "live" | "fallback";
   range?: {
     from: string;
     to: string;
   };
   totalContributions: number | null;
   weeks: ContributionWeek[];
+}
+
+export interface LiveGithubContributionEntry {
+  date: string;
+  count: number;
+  level: number;
+}
+
+export interface LiveGithubContributionsResponse {
+  total?: Record<string, number | undefined>;
+  contributions?: LiveGithubContributionEntry[];
 }
 
 export interface GithubStreakStats {

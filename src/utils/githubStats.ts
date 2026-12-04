@@ -1,10 +1,20 @@
 import type {
   ContributionDay,
+  ContributionLevel,
   ContributionWeek,
   GithubContributionsData,
   GithubStreakStats,
+  LiveGithubContributionsResponse,
   MonthLabelPosition,
 } from "../types/github";
+
+const CONTRIBUTION_LEVELS: ContributionLevel[] = [
+  "NONE",
+  "FIRST_QUARTILE",
+  "SECOND_QUARTILE",
+  "THIRD_QUARTILE",
+  "FOURTH_QUARTILE",
+];
 
 const MONTH_NAMES = [
   "Jan",
@@ -43,14 +53,98 @@ export function formatContributionDate(dateStr: string): string {
   });
 }
 
-export function formatLastUpdated(isoTimestamp: string): string {
+export function formatLastUpdated(isoTimestamp: string, includeTime = false): string {
   const parsed = new Date(isoTimestamp);
   if (Number.isNaN(parsed.getTime())) return isoTimestamp;
+
+  if (includeTime) {
+    return parsed.toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+  }
+
   return parsed.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
   });
+}
+
+export function normalizeLiveGithubContributions(
+  username: string,
+  payload: unknown
+): GithubContributionsData | null {
+  if (!payload || typeof payload !== "object") return null;
+
+  const data = payload as LiveGithubContributionsResponse;
+  if (!Array.isArray(data.contributions) || data.contributions.length === 0) {
+    return null;
+  }
+
+  const days: ContributionDay[] = [];
+  for (const entry of data.contributions) {
+    if (!entry || typeof entry.date !== "string" || !parseIsoDateParts(entry.date)) {
+      continue;
+    }
+
+    const levelIndex = Number.isInteger(entry.level) ? entry.level : 0;
+    const contributionLevel =
+      CONTRIBUTION_LEVELS[Math.min(Math.max(levelIndex, 0), CONTRIBUTION_LEVELS.length - 1)] ??
+      "NONE";
+
+    const contributionCount =
+      typeof entry.count === "number" && Number.isFinite(entry.count) && entry.count >= 0
+        ? entry.count
+        : 0;
+
+    days.push({
+      date: entry.date,
+      contributionCount,
+      contributionLevel,
+    });
+  }
+
+  if (days.length === 0) return null;
+
+  days.sort((a, b) => a.date.localeCompare(b.date));
+
+  const weeks: ContributionWeek[] = [];
+  let currentWeek: ContributionDay[] = [];
+
+  for (const day of days) {
+    const weekday = new Date(`${day.date}T00:00:00Z`).getUTCDay();
+    if (weekday === 0 && currentWeek.length > 0) {
+      weeks.push({ contributionDays: currentWeek });
+      currentWeek = [];
+    }
+    currentWeek.push(day);
+  }
+
+  if (currentWeek.length > 0) {
+    weeks.push({ contributionDays: currentWeek });
+  }
+
+  const totalFromApi =
+    typeof data.total?.lastYear === "number" && Number.isFinite(data.total.lastYear)
+      ? data.total.lastYear
+      : null;
+
+  return {
+    username,
+    lastUpdated: new Date().toISOString(),
+    source: "live",
+    range: {
+      from: days[0].date,
+      to: days[days.length - 1].date,
+    },
+    totalContributions:
+      totalFromApi ?? days.reduce((sum, day) => sum + day.contributionCount, 0),
+    weeks,
+  };
 }
 
 export function flattenContributionDays(weeks: ContributionWeek[]): ContributionDay[] {
