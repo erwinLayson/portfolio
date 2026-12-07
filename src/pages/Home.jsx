@@ -112,9 +112,15 @@ export function Home() {
               className="text-lg sm:text-xl text-[var(--color-espresso)]/85 leading-relaxed"
               variants={itemVariants}
             >
-              Full-Stack Web Developer passionate about creating{' '}
-              <span className="text-[var(--color-mocha)] font-medium">responsive</span> and{' '}
-              <span className="text-[var(--color-mocha)] font-medium">secure</span> web applications.
+              I build full-stack web applications using{' '}
+              <span className="text-[var(--color-mocha)] font-semibold">
+                React, TypeScript, Node.js, and Express
+              </span>
+              , and handle application deployment and server management using{' '}
+              <span className="text-[var(--color-mocha)] font-semibold">
+                Microsoft Azure VPS, Nginx, PM2, and DNS configuration
+              </span>
+              .
             </Motion.p>
 
             <Motion.div
