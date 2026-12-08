@@ -93,12 +93,6 @@ export function Home() {
             className="flex flex-col gap-6 justify-center items-center md:items-start text-center md:text-left max-w-xl"
             variants={containerVariants}
           >
-            <Motion.span
-              className="text-[var(--color-mocha)] font-semibold tracking-wider uppercase text-sm"
-              variants={itemVariants}
-            >
-              Welcome to my portfolio
-            </Motion.span>
 
             <Motion.h1
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--color-espresso)] font-['Space_Grotesk'] leading-tight"
