@@ -142,7 +142,7 @@ export function Home() {
 
           {/* Right Side: Large Integrated Portrait + Constellation Network Globe */}
           <Motion.div
-            className="order-1 md:order-2 md:col-span-6 relative flex items-end justify-center mx-auto w-[21rem] sm:w-[25rem] md:w-full md:max-w-[29rem] lg:max-w-[33rem] xl:max-w-[35rem] aspect-square"
+            className="order-1 md:order-2 md:col-span-6 relative flex items-end justify-center mx-auto w-[14.5rem] sm:w-[18rem] md:w-full md:max-w-[20.5rem] lg:max-w-[33rem] xl:max-w-[28rem] max-w-full aspect-square"
             variants={imageVariants}
           >
             {/* Subtle Warm Beige Sphere & Triangulated Network Globe */}
