@@ -1,15 +1,5 @@
-import { gradesync, osas, p2pBus } from "../assets/projectsIamges"
-import {
-  SiReact,
-  SiNodedotjs,
-  SiExpress,
-  SiMysql,
-  SiMongodb,
-  SiSocketdotio,
-  SiJsonwebtokens,
-  SiTailwindcss,
-  SiVercel,
-} from "react-icons/si";
+
+import { gradesync, osas, p2pBus } from "../assets/projectsIamges";
 import { FaGraduationCap, FaSchool, FaBus } from "react-icons/fa";
 
 export const Projects = [
@@ -17,15 +7,17 @@ export const Projects = [
     category: "Academic System",
     categoryIcon: FaSchool,
     projectTitle: "GradeSync",
-    subtitle: "Streamlining Grading and Report Management for Schools",
+    subtitle: "Streamlining Grading and Academic Record Management",
     image: gradesync,
-    description:
-      "A modern web application designed for Abang-Suizo Integrated School to manage student grades, academic records, and class reports efficiently in one centralized platform.",
-    techStack: [
-      { name: "React", icon: SiReact },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-      { name: "Vercel", icon: SiVercel },
-    ],
+    problem:
+      "Schools often rely on fragmented processes to manage student records, class assignments, and grades, making academic information difficult to organize, retrieve, and maintain accurately.",
+    solution:
+      "A centralized academic management system that streamlines student records, class management, grade processing, and academic reporting to reduce manual work and improve data accuracy.",
+    technology: {
+      frontend: "React, Vite, Tailwind CSS, Typescript",
+      backend: "Node.js, Express.js, MongoDB, JWT, RESTful API, RBAC, TiDB",
+      deployment: "Vercel, Microsoft Azure Cloud VPS, Ubuntu, Nginx, PM2, Certbot",
+    },
     codeLink: "https://github.com/erwinLayson/gradeSync-client-side",
     siteLink: "https://abang-suizo-integrated-school.vercel.app/",
     enableCodeLink: true,
@@ -37,15 +29,15 @@ export const Projects = [
     projectTitle: "SKSU OSAS Scholarship",
     subtitle: "Scholarship Application and Management System",
     image: osas,
-    description:
-      "A full-stack scholarship platform where students apply online and administrators review applications, manage requirements, and track student status and GWA.",
-    techStack: [
-      { name: "React", icon: SiReact },
-      { name: "Node.js", icon: SiNodedotjs },
-      { name: "Express.js", icon: SiExpress },
-      { name: "MySQL", icon: SiMysql },
-      { name: "JWT", icon: SiJsonwebtokens },
-    ],
+    problem:
+      "Manual scholarship applications, document verification, and GWA tracking create processing delays and make it difficult for administrators to efficiently evaluate student eligibility.",
+    solution:
+      "A full-stack scholarship management platform that allows students to submit applications online while administrators review requirements, evaluate eligibility, and monitor application status and GWA through a centralized system.",
+    technology: {
+      frontend: "React, TypeScript, Tailwind CSS, Vite, Javascipt",
+      backend: "Node.js, Express.js, MySQL, JWT, REST API, RBAC",
+      deployment: "Vercel, Microsoft Azure VPS, Ubuntu, Nginx, PM2, Certbot",
+    },
     codeLink: "https://github.com/erwinLayson/OSAS-Scholarship-information-System",
     siteLink: "https://osas-frontend.vercel.app/home",
     enableCodeLink: true,
@@ -55,17 +47,17 @@ export const Projects = [
     category: "Real-Time Transit",
     categoryIcon: FaBus,
     projectTitle: "P2P Bus Tracking",
-    subtitle: "Real-Time Bus Location & Provincial Route Monitoring",
+    subtitle: "Real-Time Bus Location and Provincial Route Monitoring",
     image: p2pBus,
-    description:
-      "A full-stack point-to-point bus tracking platform featuring live location updates, RESTful APIs, JWT authentication, and OpenStreetMap integration.",
-    techStack: [
-      { name: "React", icon: SiReact },
-      { name: "Node.js", icon: SiNodedotjs },
-      { name: "Express.js", icon: SiExpress },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "Socket.io", icon: SiSocketdotio },
-    ],
+    problem:
+      "Commuters and transport operators often lack real-time visibility into provincial point-to-point bus locations and route progress, making it difficult to monitor arrivals and track journeys.",
+    solution:
+      "A full-stack bus tracking platform featuring real-time location updates, WebSocket communication, REST APIs, JWT authentication, and OpenStreetMap integration for monitoring bus locations and routes.",
+    technology: {
+      frontend: "React, Vite, Javascript, OpenStre,LeafletetMap",
+      backend: "Node.js, Express.js, MongoDB, Socket.IO, JWT, RBAC, REST API",
+      deployment: "GitHub Pages (Frontend)",
+    },
     codeLink: "https://github.com/erwinLayson/P2P-bus-tracking-System",
     siteLink: "https://erwinlayson.github.io/P2P-bus-tracking-system-client-side/",
     enableCodeLink: true,
