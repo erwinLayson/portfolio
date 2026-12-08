@@ -108,7 +108,7 @@ export function AboutMeContent() {
         />
 
         <Motion.div
-          className="w-full max-w-[310px] sm:max-w-[300px] lg:max-w-full aspect-[3/4] overflow-hidden bg-[var(--color-sand)]/40 shadow-[0_14px_34px_rgba(48,37,31,0.1)]"
+          className="w-full max-w-[290px] sm:max-w-[260px] lg:max-w-full aspect-[4/4] overflow-hidden bg-[var(--color-sand)]/40 shadow-[0_14px_34px_rgba(48,37,31,0.1)]"
           initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -215,19 +215,17 @@ export function AboutMeContent() {
           {/* Soft bottom fade on mobile when collapsed */}
           <div
             aria-hidden="true"
-            className={`md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-ivory)] via-[var(--color-ivory)]/85 to-transparent transition-opacity duration-300 ${
-              isMobileCollapsed ? "opacity-100" : "opacity-0"
-            }`}
+            className={`md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-ivory)] via-[var(--color-ivory)]/85 to-transparent transition-opacity duration-300 ${isMobileCollapsed ? "opacity-100" : "opacity-0"
+              }`}
           />
         </div>
 
         {/* Centered plain-text toggle with disconnected left/right lines (mobile only) */}
         <div
-          className={`md:hidden w-full flex items-center gap-5 pt-2 pb-3 transition-shadow duration-300 ${
-            isMobileCollapsed
-              ? "shadow-[0_14px_24px_-16px_rgba(48,37,31,0.18)]"
-              : ""
-          }`}
+          className={`md:hidden w-full flex items-center gap-5 pt-2 pb-3 transition-shadow duration-300 ${isMobileCollapsed
+            ? "shadow-[0_14px_24px_-16px_rgba(48,37,31,0.18)]"
+            : ""
+            }`}
         >
           <span aria-hidden="true" className="flex-1 h-px bg-[var(--color-champagne)]/45" />
           <button
