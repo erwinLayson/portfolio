@@ -1,5 +1,5 @@
 import gradesync from "./gradesync.png";
 import osas from "./osas.jpg";
-import p2pBus from "./p2p.png";
+import salonease from "./salonease.png";
 
-export { gradesync, osas, p2pBus };
+export { gradesync, osas, salonease };
