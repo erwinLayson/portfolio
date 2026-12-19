@@ -1,5 +1,5 @@
 
-import { gradesync, osas, p2pBus } from "../assets/projectsIamges";
+import { gradesync, osas, salonease } from "../assets/projectsIamges";
 import { FaGraduationCap, FaSchool, FaBus } from "react-icons/fa";
 
 export const Projects = [
@@ -46,21 +46,21 @@ export const Projects = [
   {
     category: "Real-Time Transit",
     categoryIcon: FaBus,
-    projectTitle: "P2P Bus Tracking",
-    subtitle: "Real-Time Bus Location and Provincial Route Monitoring",
-    image: p2pBus,
+    projectTitle: "SalonEase",
+    subtitle: "Real-Time Salon Management and Scheduling",
+    image: salonease,
     problem:
-      "Commuters and transport operators often lack real-time visibility into provincial point-to-point bus locations and route progress, making it difficult to monitor arrivals and track journeys.",
+      "Salons often struggle with managing appointments, client information, and staff schedules, leading to inefficiencies and a poor customer experience.",
     solution:
-      "A full-stack bus tracking platform featuring real-time location updates, WebSocket communication, REST APIs, JWT authentication, and OpenStreetMap integration for monitoring bus locations and routes.",
+      "A full-stack salon management system that streamlines appointment scheduling, client management, and staff coordination to enhance operational efficiency and customer satisfaction.",
     technology: {
-      frontend: "React, Vite, Javascript, OpenStre,LeafletetMap",
-      backend: "Node.js, Express.js, MongoDB, Socket.IO, JWT, RBAC, REST API",
-      deployment: "GitHub Pages (Frontend)",
+      frontend: "React, Vite, TypeScript, Tailwind CSS",
+      backend: "Node.js, Express.js, Mysql, JWT, RBAC, REST API",
+      deployment: "VPS, Ubuntu, Nginx, PM2, Certbot, DNS, SSL",
     },
-    codeLink: "https://github.com/erwinLayson/P2P-bus-tracking-System",
-    siteLink: "https://erwinlayson.github.io/P2P-bus-tracking-system-client-side/",
+    codeLink: "https://github.com/erwinLayson/salon-management-system",
+    siteLink: "https://salonease.erwinlayson.me/",
     enableCodeLink: true,
-    enableSiteLink: false,
+    enableSiteLink: true,
   },
 ];
