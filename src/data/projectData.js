@@ -44,7 +44,7 @@ export const Projects = [
     enableSiteLink: true,
   },
   {
-    category: "Real-Time Transit",
+    category: "Business System",
     categoryIcon: FaBus,
     projectTitle: "SalonEase",
     subtitle: "Real-Time Salon Management and Scheduling",
