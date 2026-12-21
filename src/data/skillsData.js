@@ -3,7 +3,6 @@ import {
   SiJavascript,
   SiTypescript,
   SiExpress,
-  SiCss3,
   SiTailwindcss,
   SiCodeigniter,
   SiNodedotjs,
@@ -19,7 +18,6 @@ import { TbBrandReactNative } from "react-icons/tb";
 export const skills = {
   frontend: [
     { icon: SiReact, name: "React", color: "text-sky-700" },
-    { icon: SiCss3, name: "CSS", color: "text-blue-700" },
     { icon: SiTailwindcss, name: "Tailwind", color: "text-cyan-700" },
     { icon: SiJavascript, name: "JavaScript", color: "text-amber-700" },
     { icon: SiTypescript, name: "TypeScript", color: "text-blue-700" },

@@ -1,4 +1,4 @@
-import { image1, image2, image3, image4, image5, image6, image7, image8, image9, image10, image11, image12, image13 } from "../assets/gallery";
+import { image1, image2, image3, image4, image5, image6, image7, image8, image9, image10, image11, image12, image13, system_ad_1, system_ad_2 } from "../assets/gallery";
 
 export const galleryItems = [
   {
@@ -15,6 +15,24 @@ export const galleryItems = [
     category: "Outline Defense",
     image: image13,
     alt: "Outline Defense",
+    width: 2048,
+    height: 2048,
+  },
+  {
+    id: "2.1",
+    title: "System Administration Certificate",
+    category: "Certifications",
+    image: system_ad_1,
+    alt: "System Administration Certificate",
+    width: 2048,
+    height: 2048,
+  },
+  {
+    id: "2.2",
+    title: "System Administration Certificate",
+    category: "Certifications",
+    image: system_ad_2,
+    alt: "System Administration Certificate",
     width: 2048,
     height: 2048,
   },

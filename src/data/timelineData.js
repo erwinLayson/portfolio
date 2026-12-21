@@ -15,7 +15,7 @@ export const experienceData = {
     },
 
     {
-      id: 1,
+      id: 2,
       year: "2026",
       title: "Freelance Full-Stack Web Developer",
       company: "Independent / Self-Employed",
@@ -25,7 +25,7 @@ export const experienceData = {
       type: "experience"
     },
     {
-      id: 2,
+      id: 3,
       year: "2024",
       title: "Full-Stack Application Developer",
       company: "Academic & Independent Projects",
@@ -35,7 +35,7 @@ export const experienceData = {
       type: "experience"
     },
     {
-      id: 3,
+      id: 4,
       year: "2023",
       title: "Aspiring Web Developer",
       company: "Personal Learning & Projects",
@@ -52,7 +52,7 @@ export const educationData = {
   icon: "🎓",
   content: [
     {
-      id: 4,
+      id: 5,
       year: "2022 - 2026",
       title: "Bachelor of Science in Information Technology",
       company: "Sultan Kudarat State University - Isulan Campus",
