@@ -1,31 +1,50 @@
-import { useCallback, useMemo } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { motion as Motion } from 'framer-motion';
-import Particles from '@tsparticles/react';
-import { loadSlim } from '@tsparticles/slim';
 
-import { AboutMeContent } from "../components/pages/About";
 import { SkillSummary } from "../components/SkillsSummary";
-import { Timeline } from "../components/pages/Timeline";
-import { Project } from "../components/pages/Projects";
-import { Gallery } from "../components/pages/Gallery";
-import { GithubActivity } from "../components/pages/GithubActivity";
 import { Contacts } from "../components/pages/Contacts";
 import { NetworkGlobe } from "../components/NetworkGlobe";
 import { AnimatedSection } from "../components/shared/AnimatedSection";
+import { DeferredSection } from "../components/shared/DeferredSection";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { getParticlesConfig } from "../config/particlesConfig";
 import profile from "../assets/me.png";
+
+const ParticlesBackground = lazy(() =>
+  import("../components/ParticlesBackground"),
+);
+const AboutMeContent = lazy(() =>
+  import("../components/pages/About").then((module) => ({
+    default: module.AboutMeContent,
+  })),
+);
+const Timeline = lazy(() =>
+  import("../components/pages/Timeline").then((module) => ({
+    default: module.Timeline,
+  })),
+);
+const Project = lazy(() =>
+  import("../components/pages/Projects").then((module) => ({
+    default: module.Project,
+  })),
+);
+const Gallery = lazy(() =>
+  import("../components/pages/Gallery").then((module) => ({
+    default: module.Gallery,
+  })),
+);
+const GithubActivity = lazy(() =>
+  import("../components/pages/GithubActivity").then((module) => ({
+    default: module.GithubActivity,
+  })),
+);
 
 export function Home() {
   const isMobile = useIsMobile();
   const prefersReducedMotion = useReducedMotion();
 
   const particlesConfig = useMemo(() => getParticlesConfig(isMobile), [isMobile]);
-
-  const particlesInit = useCallback(async (engine) => {
-    await loadSlim(engine);
-  }, []);
 
   // Animation variants for staggered text
   const containerVariants = {
@@ -70,12 +89,9 @@ export function Home() {
       <div id="home" className="relative min-h-screen w-full bg-[var(--primary)] flex flex-col items-center justify-center gap-2 md:gap-2 pt-12 pb-12 overflow-hidden">
         {/* Particles Background */}
         {!prefersReducedMotion && (
-          <Particles
-            id="tsparticles"
-            className="absolute inset-0 z-0"
-            init={particlesInit}
-            options={particlesConfig}
-          />
+          <Suspense fallback={null}>
+            <ParticlesBackground options={particlesConfig} />
+          </Suspense>
         )}
 
         {/* Gradient overlay */}
@@ -185,30 +201,45 @@ export function Home() {
       {/* About Section */}
       <div id="aboutMe" className="w-full bg-[var(--primary)] p-4 md:p-10 text-[var(--tertiary)]">
         <AnimatedSection className="flex flex-col gap-10 p-5 max-w-6xl mx-auto">
-          <AboutMeContent />
+          <DeferredSection
+            component={AboutMeContent}
+            fallbackClassName="min-h-[30rem]"
+          />
         </AnimatedSection>
       </div>
 
       {/* Timeline Section */}
       <div id="timeline" className="w-full bg-[var(--primary)] text-[var(--tertiary)]">
-        <Timeline />
+        <DeferredSection
+          component={Timeline}
+          fallbackClassName="min-h-[48rem]"
+        />
       </div>
 
       {/* Projects Section */}
       <div id="projects" className="w-full p-4 md:p-10 bg-[var(--primary)] text-[var(--tertiary)]">
         <div className="max-w-6xl mx-auto">
-          <Project />
+          <DeferredSection
+            component={Project}
+            fallbackClassName="min-h-[48rem]"
+          />
         </div>
       </div>
 
       {/* Gallery Section */}
       <div id="gallery" className="w-full bg-[var(--primary)] text-[var(--tertiary)]">
-        <Gallery />
+        <DeferredSection
+          component={Gallery}
+          fallbackClassName="min-h-[36rem]"
+        />
       </div>
 
       {/* GitHub Activity Section */}
       <div id="githubActivity" className="w-full bg-[var(--primary)] text-[var(--tertiary)]">
-        <GithubActivity />
+        <DeferredSection
+          component={GithubActivity}
+          fallbackClassName="min-h-[36rem]"
+        />
       </div>
 
       {/* Contacts Section */}
